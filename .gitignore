@@ -16,3 +16,11 @@ implementation_plan.md
 # OS/editor cruft
 .DS_Store
 *~
+
+# Local Nix/devenv environments
+.direnv/
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+result
+result-*

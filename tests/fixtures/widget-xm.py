@@ -31,7 +31,7 @@ elif cmd == "test":
             print("0.5", file=meter, flush=True)
             time.sleep(0.1)
     Path(meter.name).unlink()
-    print(json.dumps(dict(ok=True, verdict="live", label="LIVE", peak_dbfs=-18, levels=[0.5] * 50)))
+    print(json.dumps(dict(ok=True, verdict="live", label="LIVE", peak=2400, peak_dbfs=-18, duration=5.0, levels=[0.5] * 50)))
 elif cmd in ("call", "music", "connect", "disconnect", "reconnect", "fix"):
     state["state"] = {
         "call": "hfp", "music": "a2dp", "connect": "a2dp", "disconnect": "none",
@@ -39,6 +39,11 @@ elif cmd in ("call", "music", "connect", "disconnect", "reconnect", "fix"):
     }[cmd]
     state["connected"] = state["state"] != "none"
     state["mic"] = state["state"] == "hfp"
+    state["profile"], state["codec"] = {
+        "hfp": ("headset-head-unit", "mSBC"),
+        "a2dp": ("a2dp-sink", "LDAC"),
+        "none": (None, None),
+    }[state["state"]]
 elif cmd != "defaults-reset":
     sys.exit("Unexpected command: " + cmd)
 

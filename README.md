@@ -38,6 +38,7 @@
 - [Supported Headsets](#-supported-headsets)
 - [Choose Your Workflow](#-choose-your-workflow)
   - [Option 1: KDE Plasma 6 Widget (GUI)](#-option-1-kde-plasma-6-widget)
+  - [DankMaterialShell / Quickshell Widget](#dankmaterialshell--quickshell-widget)
   - [Option 2: Terminal CLI (`xm`)](#-option-2-terminal-cli-xm)
 - [How to Add to Panel & Desktop](#-how-to-add-to-panel--desktop)
 - [Installation Guide](#-installation-guide)
@@ -160,6 +161,36 @@ The widget automatically adapts its luminance, card surfaces, borders, and badge
   <img src="assets/screenshot-waveform.png" alt="Microphone test with a real 50-bar waveform" width="48%">
 </p>
 <p align="center"><em>The waveform moves live while you speak, then settles on the real 50-bar recording envelope. It is never a fake animation; a flat line means a dead SCO link.</em></p>
+
+---
+
+### DankMaterialShell / Quickshell Widget
+
+`dms/` contains a native DMS widget with no KDE or Plasma runtime dependency. It provides horizontal and vertical bar pills, the full device/profile/codec/battery popup, Call/Music, Connect/Disconnect, Reconnect, Fix, speaker and Call-only microphone volume/mute, the five-second live waveform test, restore confirmation, DMS toasts, light/dark themes, and the same C/M/T/D/R/F shortcuts.
+
+The controller preserves the upstream execution contract: one primary command with generation checks, 90-second action and 4-second status timeouts, an independent newest-value-wins volume lane with a 15-second timeout, and 120 ms live-file reads. Commands use argument arrays through `setsid`; timeout, popup cancellation during a mic test, and plugin destruction kill the whole process group so `pactl`, `parec`, and `bluetoothctl` children are not orphaned.
+
+The flake exports:
+
+- `packages.${system}.xm`: the unchanged `xm.sh` backend wrapped with explicit BlueZ, PulseAudio, Python, systemd, and shell-tool dependencies.
+- `packages.${system}.dms-plugin`: the installable `DankMaterialShell/plugins/xmHeadset` directory.
+- `packages.${system}.dms`: the pinned DMS used by controller integration tests.
+
+For a local Nix flake input, install the two packages and deploy the WirePlumber drop-in:
+
+```nix
+xmPackages = inputs.xmMicAudioFix.packages.${pkgs.stdenv.hostPlatform.system};
+packages = [ xmPackages.xm pkgs.coreutils pkgs.util-linux ];
+xdg.config.files = {
+  "DankMaterialShell/plugins/xmHeadset".source = xmPackages.dms-plugin;
+  "wireplumber/wireplumber.conf.d/51-bt-calls.conf".source =
+    "${inputs.xmMicAudioFix}/51-bt-calls.conf";
+};
+```
+
+Add `{ id = "xmHeadset"; enabled = true; }` to the desired bar's widget list and enable `xmHeadset` in DMS's plugin settings. The `xmPath`, `pollInterval`, `showText`, `confirmReset`, and `notifications` settings are available in the plugin settings page. An empty `xmPath` uses `xm` from `PATH`. If Restore Defaults removes a declaratively managed drop-in, the next system activation restores it.
+
+The Classic Bluetooth limitation is unchanged: Music uses high-quality A2DP without the XM microphone; Call uses HFP with a microphone and lower-quality playback. One connection cannot provide simultaneous A2DP game audio and HFP microphone audio.
 
 ---
 
@@ -375,6 +406,17 @@ bash tests/test-connection.sh
 The end-to-end suite runs the applet offscreen in an isolated Plasma session
 with a stateful headset fixture. It checks command dispatch, volume read-back,
 profile changes, the live mic test, reconnect and confirmation flows.
+
+For the native DMS port, the personal devenv setup runs those hardware-independent upstream checks plus a real-Quickshell controller scenario on the current Wayland session:
+
+```bash
+devenv tasks run project:test
+devenv tasks run project:check
+DMS_SHELL_DIR="$(nix build --no-link --print-out-paths .#dms)" \
+  tests/test-dms-controller.sh
+```
+
+The DMS scenario covers initial JSON state, duplicate Call suppression, A2DP/HFP transitions, newest-value-wins volume read-back, live mic results, and a hung action that must time out without leaving its fixture process behind.
 
 The CLI suites prove that Call/Music return as soon as the profile is active, that cards
 offering only the mandatory CVSD/SBC profiles still switch, that a non-Sony

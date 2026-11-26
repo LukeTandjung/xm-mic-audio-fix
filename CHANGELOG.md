@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### DankMaterialShell / Quickshell widget
+
+- Added a native DMS port with horizontal/vertical pills, a KDE-aligned compact headset popup, persistent settings, DMS theme integration, toasts, and window-scoped keyboard shortcuts.
+- Preserved single-flight commands, generation checks, action/status/volume timeouts, independent volume coalescing, live waveform sampling, and recoverable error states using Quickshell processes with process-group cleanup.
+- Added Nix packages for the dependency-complete `xm` wrapper, DMS plugin, and pinned DMS test shell.
+- Added a real-Quickshell controller integration scenario and stateful fixtures for profiles, volume, microphone tests, duplicate input, and hung commands.
+
 ## 2.2.0
 
 ### Plasma widget

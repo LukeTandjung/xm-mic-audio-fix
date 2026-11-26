@@ -1,0 +1,14 @@
+{
+  "id": "xmHeadset",
+  "name": "XM Headset",
+  "description": "Call/Music profiles, recovery, volume and live microphone testing through xm",
+  "version": "2.2.0",
+  "author": "Manoj Goswami; DMS port by Luke T",
+  "type": "widget",
+  "capabilities": ["dankbar-widget", "audio", "bluetooth"],
+  "component": "./XmWidget.qml",
+  "icon": "headset_mic",
+  "settings": "./XmSettings.qml",
+  "dependencies": ["xm"],
+  "permissions": ["settings_read", "settings_write", "process"]
+}
