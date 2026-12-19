@@ -105,7 +105,7 @@ Item {
     signal notificationRequested(string title, string body, bool isError)
 
     function tr(text) {
-        return I18n.trFor("xmHeadset", text);
+        return I18n.trFor("deviceSettings", text);
     }
 
     function setMessage(text) {

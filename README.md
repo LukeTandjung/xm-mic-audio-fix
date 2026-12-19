@@ -173,7 +173,7 @@ The controller preserves the upstream execution contract: one primary command wi
 The flake exports:
 
 - `packages.${system}.xm`: the unchanged `xm.sh` backend wrapped with explicit BlueZ, PulseAudio, Python, systemd, and shell-tool dependencies.
-- `packages.${system}.dms-plugin`: the installable `DankMaterialShell/plugins/xmHeadset` directory.
+- `packages.${system}.dms-plugin`: the installable `DankMaterialShell/plugins/deviceSettings` directory.
 - `packages.${system}.dms`: the pinned DMS used by controller integration tests.
 
 For a local Nix flake input, install the two packages and deploy the WirePlumber drop-in:
@@ -182,13 +182,13 @@ For a local Nix flake input, install the two packages and deploy the WirePlumber
 xmPackages = inputs.xmMicAudioFix.packages.${pkgs.stdenv.hostPlatform.system};
 packages = [ xmPackages.xm pkgs.coreutils pkgs.util-linux ];
 xdg.config.files = {
-  "DankMaterialShell/plugins/xmHeadset".source = xmPackages.dms-plugin;
+  "DankMaterialShell/plugins/deviceSettings".source = xmPackages.dms-plugin;
   "wireplumber/wireplumber.conf.d/51-bt-calls.conf".source =
     "${inputs.xmMicAudioFix}/51-bt-calls.conf";
 };
 ```
 
-Add `{ id = "xmHeadset"; enabled = true; }` to the desired bar's widget list and enable `xmHeadset` in DMS's plugin settings. The `xmPath`, `pollInterval`, `showText`, `confirmReset`, and `notifications` settings are available in the plugin settings page. An empty `xmPath` uses `xm` from `PATH`. If Restore Defaults removes a declaratively managed drop-in, the next system activation restores it.
+Add `{ id = "deviceSettings"; enabled = true; }` to the desired bar's widget list and enable `deviceSettings` in DMS's plugin settings. The `xmPath`, `pollInterval`, `showText`, `confirmReset`, and `notifications` settings are available in the plugin settings page. An empty `xmPath` uses `xm` from `PATH`. If Restore Defaults removes a declaratively managed drop-in, the next system activation restores it.
 
 The Classic Bluetooth limitation is unchanged: Music uses high-quality A2DP without the XM microphone; Call uses HFP with a microphone and lower-quality playback. One connection cannot provide simultaneous A2DP game audio and HFP microphone audio.
 

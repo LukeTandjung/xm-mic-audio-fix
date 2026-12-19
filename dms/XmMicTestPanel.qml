@@ -49,7 +49,7 @@ StyledRect {
                 spacing: Theme.spacingXS
 
                 StyledText {
-                    text: I18n.trFor("xmHeadset", "Microphone check")
+                    text: I18n.trFor("deviceSettings", "Microphone check")
                     color: Theme.surfaceText
                     font.pixelSize: Theme.fontSizeMedium
                     font.weight: Theme.fontWeightMedium
@@ -57,8 +57,8 @@ StyledRect {
                 StyledText {
                     width: parent.width
                     text: root.controller && root.controller.testing
-                        ? I18n.trFor("xmHeadset", "Talk now. The meter updates every 100 ms.")
-                        : I18n.trFor("xmHeadset", "Switches to Call automatically, then tests")
+                        ? I18n.trFor("deviceSettings", "Talk now. The meter updates every 100 ms.")
+                        : I18n.trFor("deviceSettings", "Switches to Call automatically, then tests")
                     color: Theme.surfaceVariantText
                     font.pixelSize: Theme.fontSizeSmall
                     wrapMode: Text.WordWrap
@@ -68,7 +68,7 @@ StyledRect {
             DankButton {
                 id: testButton
                 anchors.verticalCenter: parent.verticalCenter
-                text: root.controller && root.controller.testing ? Number(root.controller.testCountdown) + " s" : I18n.trFor("xmHeadset", "Test")
+                text: root.controller && root.controller.testing ? Number(root.controller.testCountdown) + " s" : I18n.trFor("deviceSettings", "Test")
                 iconName: "mic"
                 enabled: root.controller && root.controller.ableToRun && root.controller.connected
                 onClicked: root.testRequested()
@@ -118,7 +118,7 @@ StyledRect {
                 if (root.result.message)
                     return String(root.result.message);
                 if (root.result.ok === false)
-                    return I18n.trFor("xmHeadset", "No microphone capture was available.");
+                    return I18n.trFor("deviceSettings", "No microphone capture was available.");
                 return Number(root.result.peak_dbfs).toFixed(1) + " dBFS · " + Number(root.result.duration).toFixed(1) + " s";
             }
             color: Theme.surfaceVariantText

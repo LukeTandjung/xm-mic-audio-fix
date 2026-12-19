@@ -9,7 +9,7 @@ import qs.Modules.Plugins
 PluginComponent {
     id: root
 
-    layerNamespacePlugin: "xm-headset"
+    layerNamespacePlugin: "device-settings"
     popoutWidth: 440
     popoutHeight: 0
 

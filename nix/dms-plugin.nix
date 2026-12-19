@@ -1,4 +1,4 @@
 { runCommand }:
-runCommand "xm-headset-dms-plugin" { } ''
+runCommand "device-settings-dms-plugin" { } ''
   cp --recursive ${../dms} $out
 ''

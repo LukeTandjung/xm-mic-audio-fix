@@ -156,7 +156,7 @@ PopoutComponent {
             }
 
             DankButton {
-                text: controller.connected ? I18n.trFor("xmHeadset", "Disconnect") : I18n.trFor("xmHeadset", "Connect")
+                text: controller.connected ? I18n.trFor("deviceSettings", "Disconnect") : I18n.trFor("deviceSettings", "Connect")
                 enabled: controller.ableToRun && (controller.connected || controller.headsetState === "none")
                 busy: controller.pending && (controller.pending.label === "connect" || controller.pending.label === "disconnect")
                 minimumWidth: 0
@@ -165,7 +165,7 @@ PopoutComponent {
 
             DankActionButton {
                 iconName: "info"
-                tooltipText: I18n.trFor("xmHeadset", "About XM Headset")
+                tooltipText: I18n.trFor("deviceSettings", "About XM Headset")
                 onClicked: aboutVisible = true
             }
         }
@@ -175,8 +175,8 @@ PopoutComponent {
             spacing: Theme.spacingM
 
             XmProfileCard {
-                title: I18n.trFor("xmHeadset", "Call")
-                subtitle: I18n.trFor("xmHeadset", "Mic + speaker")
+                title: I18n.trFor("deviceSettings", "Call")
+                subtitle: I18n.trFor("deviceSettings", "Mic + speaker")
                 iconName: "headset_mic"
                 active: controller.headsetState === "hfp"
                 accentColor: pluginRoot.stateColor
@@ -185,8 +185,8 @@ PopoutComponent {
                 onClicked: controller.doCall()
             }
             XmProfileCard {
-                title: I18n.trFor("xmHeadset", "Music")
-                subtitle: I18n.trFor("xmHeadset", "Hi-fi, no mic")
+                title: I18n.trFor("deviceSettings", "Music")
+                subtitle: I18n.trFor("deviceSettings", "Hi-fi, no mic")
                 iconName: "volume_up"
                 active: controller.headsetState === "a2dp"
                 accentColor: pluginRoot.stateColor
@@ -220,7 +220,7 @@ PopoutComponent {
                 spacing: Theme.spacingXS
 
                 XmVolumeRow {
-                    title: I18n.trFor("xmHeadset", "Speaker")
+                    title: I18n.trFor("deviceSettings", "Speaker")
                     iconName: "volume_up"
                     mutedIconName: "volume_off"
                     value: controller.info.speaker_volume
@@ -230,13 +230,13 @@ PopoutComponent {
                     onMuteRequested: muted => controller.setMute("speaker", muted)
                 }
                 XmVolumeRow {
-                    title: I18n.trFor("xmHeadset", "Microphone")
+                    title: I18n.trFor("deviceSettings", "Microphone")
                     iconName: "mic"
                     mutedIconName: "mic_off"
                     value: controller.info.mic_volume
                     muted: controller.info.mic_muted === true
                     interactive: controller.headsetState === "hfp" || controller.testing
-                    unavailableText: I18n.trFor("xmHeadset", "Call profile only")
+                    unavailableText: I18n.trFor("deviceSettings", "Call profile only")
                     onVolumeRequested: value => controller.setVolume("mic", value)
                     onMuteRequested: muted => controller.setMute("mic", muted)
                 }
@@ -254,7 +254,7 @@ PopoutComponent {
 
             DankButton {
                 Layout.fillWidth: true
-                text: I18n.trFor("xmHeadset", "Reconnect")
+                text: I18n.trFor("deviceSettings", "Reconnect")
                 iconName: "refresh"
                 enabled: controller.ableToRun
                 busy: controller.pending && controller.pending.label === "reconnect"
@@ -265,7 +265,7 @@ PopoutComponent {
             }
             DankButton {
                 Layout.fillWidth: true
-                text: I18n.trFor("xmHeadset", "Fix for meeting")
+                text: I18n.trFor("deviceSettings", "Fix for meeting")
                 iconName: "build"
                 enabled: controller.ableToRun
                 busy: controller.pending && controller.pending.label === "fix"
@@ -282,7 +282,7 @@ PopoutComponent {
 
             DankButton {
                 Layout.fillWidth: true
-                text: I18n.trFor("xmHeadset", "Restore audio defaults")
+                text: I18n.trFor("deviceSettings", "Restore audio defaults")
                 iconName: "restart_alt"
                 enabled: controller.ableToRun
                 backgroundColor: "transparent"
@@ -330,7 +330,7 @@ PopoutComponent {
             spacing: Theme.spacingM
 
             StyledText {
-                text: I18n.trFor("xmHeadset", "About XM Headset")
+                text: I18n.trFor("deviceSettings", "About XM Headset")
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeLarge
                 font.weight: Theme.fontWeightBold
@@ -344,7 +344,7 @@ PopoutComponent {
             }
             StyledText {
                 Layout.fillWidth: true
-                text: I18n.trFor("xmHeadset", "One Bluetooth Classic connection cannot provide simultaneous high-quality A2DP game audio and HFP microphone audio. Music disables the XM microphone; Call enables it with lower-quality playback.")
+                text: I18n.trFor("deviceSettings", "One Bluetooth Classic connection cannot provide simultaneous high-quality A2DP game audio and HFP microphone audio. Music disables the XM microphone; Call enables it with lower-quality playback.")
                 color: Theme.surfaceText
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.WordWrap
@@ -358,7 +358,7 @@ PopoutComponent {
             }
             StyledText {
                 Layout.fillWidth: true
-                text: I18n.trFor("xmHeadset", "Native DMS/Quickshell port of Manoj Goswami's MIT-licensed XM widget. The xm backend performs all PipeWire and BlueZ operations.")
+                text: I18n.trFor("deviceSettings", "Native DMS/Quickshell port of Manoj Goswami's MIT-licensed XM widget. The xm backend performs all PipeWire and BlueZ operations.")
                 color: Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.WordWrap
@@ -368,7 +368,7 @@ PopoutComponent {
                 spacing: Theme.spacingS
                 DankButton {
                     Layout.fillWidth: true
-                    text: I18n.trFor("xmHeadset", "Back")
+                    text: I18n.trFor("deviceSettings", "Back")
                     onClicked: aboutVisible = false
                 }
                 DankButton {
@@ -416,12 +416,12 @@ PopoutComponent {
                 spacing: Theme.spacingS
                 DankButton {
                     Layout.fillWidth: true
-                    text: I18n.trFor("xmHeadset", "Cancel")
+                    text: I18n.trFor("deviceSettings", "Cancel")
                     onClicked: controller.cancelConfirm()
                 }
                 DankButton {
                     Layout.fillWidth: true
-                    text: I18n.trFor("xmHeadset", "Restore defaults")
+                    text: I18n.trFor("deviceSettings", "Restore defaults")
                     backgroundColor: Theme.warning
                     textColor: Theme.background
                     onClicked: controller.runResetDefaults()

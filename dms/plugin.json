@@ -1,14 +1,14 @@
 {
-  "id": "xmHeadset",
-  "name": "XM Headset",
-  "description": "Call/Music profiles, recovery, volume and live microphone testing through xm",
+  "id": "deviceSettings",
+  "name": "Device Settings",
+  "description": "Configure connected device settings, starting with the XM headset",
   "version": "2.2.0",
   "author": "Manoj Goswami; DMS port by Luke T",
   "type": "widget",
   "capabilities": ["dankbar-widget", "audio", "bluetooth"],
-  "component": "./XmWidget.qml",
-  "icon": "headset_mic",
-  "settings": "./XmSettings.qml",
+  "component": "./DeviceSettingsWidget.qml",
+  "icon": "devices",
+  "settings": "./DeviceSettingsSettings.qml",
   "dependencies": ["xm"],
   "permissions": ["settings_read", "settings_write", "process"]
 }

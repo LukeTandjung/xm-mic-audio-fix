@@ -12,7 +12,7 @@ Column {
     property var value: null
     property bool muted: false
     property bool interactive: true
-    property string unavailableText: I18n.trFor("xmHeadset", "Not available yet")
+    property string unavailableText: I18n.trFor("deviceSettings", "Not available yet")
     property int localValue: 0
 
     signal volumeRequested(int value)
@@ -45,7 +45,7 @@ Column {
             backgroundColor: root.interactive ? Theme.primaryBackground : Theme.surfaceSelected
             iconName: root.muted && root.mutedIconName.length > 0 ? root.mutedIconName : root.iconName
             iconColor: root.muted ? Theme.error : root.interactive ? Theme.primary : Theme.onSurface_38
-            tooltipText: root.muted ? I18n.trFor("xmHeadset", "Unmute") : I18n.trFor("xmHeadset", "Mute")
+            tooltipText: root.muted ? I18n.trFor("deviceSettings", "Unmute") : I18n.trFor("deviceSettings", "Mute")
             enabled: root.interactive && root.value !== null && root.value !== undefined
             onClicked: root.muteRequested(!root.muted)
         }
