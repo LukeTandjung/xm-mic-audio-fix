@@ -16,6 +16,8 @@ implementation_plan.md
 # OS/editor cruft
 .DS_Store
 *~
+__pycache__/
+*.pyc
 
 # Local Nix/devenv environments
 .direnv/
