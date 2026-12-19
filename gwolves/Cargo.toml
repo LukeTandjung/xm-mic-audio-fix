@@ -1,0 +1,19 @@
+[package]
+name = "gwolves"
+version = "0.1.0"
+edition = "2021"
+description = "G-Wolves XVI:0 HID configuration CLI"
+license = "MIT"
+
+[lib]
+name = "gwolves"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gwolves"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

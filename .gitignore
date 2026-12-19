@@ -18,6 +18,7 @@ implementation_plan.md
 *~
 __pycache__/
 *.pyc
+gwolves/target/
 
 # Local Nix/devenv environments
 .direnv/
