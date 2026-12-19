@@ -172,7 +172,7 @@ The widget automatically adapts its luminance, card surfaces, borders, and badge
 
 ```nix
 services.udev.extraRules = ''
-  KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="33e4", TAG+="uaccess"
+  KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="33e4", TAG+="uaccess", RUN{builtin}+="uaccess"
 '';
 ```
 
