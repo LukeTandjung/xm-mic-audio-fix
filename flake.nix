@@ -21,6 +21,7 @@
           base = rec {
             devenv = pkgs.devenv;
             xm = pkgs.callPackage ./nix/xm.nix { };
+            gwolves = pkgs.callPackage ./nix/gwolves.nix { };
             dms-plugin = pkgs.callPackage ./nix/dms-plugin.nix { };
             default = xm;
           };

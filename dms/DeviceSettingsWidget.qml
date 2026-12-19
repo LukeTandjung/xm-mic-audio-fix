@@ -23,9 +23,23 @@ PluginComponent {
             return Quickshell.env("HOME") + configuredXmPath.substring(1);
         return configuredXmPath;
     }
+    readonly property string configuredGwolvesPath: String(pluginData.gwolvesPath || "").trim()
+    readonly property string gwolvesPath: {
+        if (configuredGwolvesPath.length === 0)
+            return "gwolves";
+        if (configuredGwolvesPath.indexOf("file://") === 0)
+            return configuredGwolvesPath.substring(7);
+        if (configuredGwolvesPath.indexOf("~/") === 0)
+            return Quickshell.env("HOME") + configuredGwolvesPath.substring(1);
+        return configuredGwolvesPath;
+    }
     readonly property int pollInterval: {
         const configured = parseInt(pluginData.pollInterval === undefined ? 2 : pluginData.pollInterval);
         return isNaN(configured) ? 2 : Math.max(1, Math.min(30, configured));
+    }
+    readonly property int mousePollInterval: {
+        const configured = parseInt(pluginData.mousePollInterval === undefined ? 5 : pluginData.mousePollInterval);
+        return isNaN(configured) ? 5 : Math.max(2, Math.min(60, configured));
     }
     readonly property bool showText: pluginData.showText === undefined ? true : pluginData.showText === true || pluginData.showText === "true"
     readonly property bool confirmReset: pluginData.confirmReset === undefined ? true : pluginData.confirmReset === true || pluginData.confirmReset === "true"
@@ -63,8 +77,26 @@ PluginComponent {
         notificationsEnabled: root.notifications
     }
 
+    MouseController {
+        id: mouseController
+        gwolvesPath: root.gwolvesPath
+        pollInterval: root.mousePollInterval
+        popupOpen: root.interactionActive
+        notificationsEnabled: root.notifications
+    }
+
     Connections {
         target: controller
+        function onNotificationRequested(title, body, isError) {
+            if (isError)
+                ToastService.showError(title, body);
+            else
+                ToastService.showInfo(title, body);
+        }
+    }
+
+    Connections {
+        target: mouseController
         function onNotificationRequested(title, body, isError) {
             if (isError)
                 ToastService.showError(title, body);
@@ -130,8 +162,9 @@ PluginComponent {
     }
 
     popoutContent: Component {
-        HeadsetPopup {
-            controller: controller
+        DeviceSettingsPopup {
+            headsetController: controller
+            mouseController: mouseController
             pluginRoot: root
         }
     }

@@ -18,7 +18,7 @@
   ];
 
   tasks."project:check".exec = ''
-    shellcheck xm.sh tests/test-dms-controller.sh
+    shellcheck xm.sh tests/test-dms-controller.sh tests/test-gwolves-controller.sh tests/test-gwolves-protocol.sh
     nix flake check --no-build
   '';
 

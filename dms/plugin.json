@@ -1,14 +1,14 @@
 {
   "id": "deviceSettings",
   "name": "Device Settings",
-  "description": "Configure connected device settings, starting with the XM headset",
-  "version": "2.2.0",
+  "description": "Configure connected devices: XM headset and G-Wolves mice",
+  "version": "2.3.0",
   "author": "Manoj Goswami; DMS port by Luke T",
   "type": "widget",
   "capabilities": ["dankbar-widget", "audio", "bluetooth"],
   "component": "./DeviceSettingsWidget.qml",
   "icon": "devices",
   "settings": "./DeviceSettingsSettings.qml",
-  "dependencies": ["xm"],
+  "dependencies": ["xm", "gwolves"],
   "permissions": ["settings_read", "settings_write", "process"]
 }

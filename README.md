@@ -166,21 +166,43 @@ The widget automatically adapts its luminance, card surfaces, borders, and badge
 
 ### DankMaterialShell / Quickshell Widget
 
-`dms/` contains a native DMS widget with no KDE or Plasma runtime dependency. It provides horizontal and vertical bar pills, the full device/profile/codec/battery popup, Call/Music, Connect/Disconnect, Reconnect, Fix, speaker and Call-only microphone volume/mute, the five-second live waveform test, restore confirmation, DMS toasts, light/dark themes, and the same C/M/T/D/R/F shortcuts.
+`dms/` contains a native DMS widget with no KDE or Plasma runtime dependency. The Device Settings popup has Headset and Mouse tabs: the headset tab provides horizontal and vertical bar pills, the full device/profile/codec/battery popup, Call/Music, Connect/Disconnect, Reconnect, Fix, speaker and Call-only microphone volume/mute, the five-second live waveform test, restore confirmation, DMS toasts, light/dark themes, and the same C/M/T/D/R/F shortcuts. The mouse tab configures G-Wolves XVI:0 mice (Fenrir Pro and the shared 0x3854 receiver) through the `gwolves` helper: battery/firmware status, DPI, polling rate, lift-off distance, Motion Sync, angle snapping, ripple control, performance mode, debounce, sleep timeout, and five-button remapping.
+
+`gwolves` is a standalone Python 3 HID helper for the G-Wolves shared receiver (0x33e4:0x3854) and wired Fenrir Pro (0x3619). It speaks the report-ID-8 protocol from OpenMouse's `@openmouse/protocol/gwolves` codec and verifies every write by reading the value back. The NixOS package is exposed as `packages.${system}.gwolves`. Its hidraw access requires a udev rule:
+
+```nix
+services.udev.extraRules = ''
+  KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="33e4", TAG+="uaccess"
+'';
+```
+
+Useful commands:
+
+```bash
+gwolves status --json
+gwolves set dpi 1600 --json
+gwolves set polling-rate 4000 --json
+gwolves set lod Low --json
+gwolves set motion-sync on --json
+gwolves set debounce 2 --json
+gwolves set sleep 60 --json
+gwolves button Forward "DPI Loop" --json
+```
 
 The controller preserves the upstream execution contract: one primary command with generation checks, 90-second action and 4-second status timeouts, an independent newest-value-wins volume lane with a 15-second timeout, and 120 ms live-file reads. Commands use argument arrays through `setsid`; timeout, popup cancellation during a mic test, and plugin destruction kill the whole process group so `pactl`, `parec`, and `bluetoothctl` children are not orphaned.
 
 The flake exports:
 
 - `packages.${system}.xm`: the unchanged `xm.sh` backend wrapped with explicit BlueZ, PulseAudio, Python, systemd, and shell-tool dependencies.
+- `packages.${system}.gwolves`: the standalone G-Wolves HID configuration helper.
 - `packages.${system}.dms-plugin`: the installable `DankMaterialShell/plugins/deviceSettings` directory.
 - `packages.${system}.dms`: the pinned DMS used by controller integration tests.
 
-For a local Nix flake input, install the two packages and deploy the WirePlumber drop-in:
+For a local Nix flake input, install the packages you need and deploy the WirePlumber drop-in:
 
 ```nix
 xmPackages = inputs.xmMicAudioFix.packages.${pkgs.stdenv.hostPlatform.system};
-packages = [ xmPackages.xm pkgs.coreutils pkgs.util-linux ];
+packages = [ xmPackages.xm xmPackages.gwolves pkgs.coreutils pkgs.util-linux ];
 xdg.config.files = {
   "DankMaterialShell/plugins/deviceSettings".source = xmPackages.dms-plugin;
   "wireplumber/wireplumber.conf.d/51-bt-calls.conf".source =
