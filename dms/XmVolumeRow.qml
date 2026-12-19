@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
 
-Column {
+ColumnLayout {
     id: root
 
     property string title: ""
@@ -30,58 +30,67 @@ Column {
     Component.onCompleted: syncValue()
 
     Layout.fillWidth: true
-    width: parent.width
-    height: headerRow.height + slider.height + spacing
-    spacing: Theme.spacingXS
+    spacing: 4
 
     RowLayout {
-        id: headerRow
-        width: parent.width
-        height: Theme.buttonHeightM
-        spacing: Theme.spacingS
+        Layout.fillWidth: true
+        height: 32
+        spacing: 10
 
-        DankActionButton {
-            buttonSize: Theme.buttonHeightM
-            backgroundColor: root.interactive ? Theme.primaryBackground : Theme.surfaceSelected
+        DsIconButton {
+            buttonSize: 32
+            iconSize: 18
+            buttonRadius: 10
             iconName: root.muted && root.mutedIconName.length > 0 ? root.mutedIconName : root.iconName
-            iconColor: root.muted ? Theme.error : root.interactive ? Theme.primary : Theme.onSurface_38
+            foreground: root.interactive ? (root.muted ? Theme.error : Theme.primary) : Theme.onSurface_38
+            background: root.interactive ? Theme.withAlpha(Theme.primary, 0.16) : Theme.surface
+            borderColor: "transparent"
             tooltipText: root.muted ? I18n.trFor("deviceSettings", "Unmute") : I18n.trFor("deviceSettings", "Mute")
             enabled: root.interactive && root.value !== null && root.value !== undefined
             onClicked: root.muteRequested(!root.muted)
         }
 
         StyledText {
-            anchors.verticalCenter: parent.verticalCenter
             text: root.title
             color: root.interactive ? Theme.surfaceText : Theme.onSurface_38
             font.pixelSize: Theme.fontSizeMedium
+            font.weight: Theme.fontWeightMedium
+            wrapMode: Text.NoWrap
         }
 
-        Item { Layout.fillWidth: true }
+        Item {
+            Layout.fillWidth: true
+        }
+
+        DsPill {
+            visible: !root.interactive
+            text: root.unavailableText
+            foreground: Theme.warning
+            background: Theme.withAlpha(Theme.warning, 0.16)
+            verticalSize: 22
+        }
 
         StyledText {
-            anchors.verticalCenter: parent.verticalCenter
-            text: !root.interactive ? root.unavailableText : root.value === null || root.value === undefined ? "—" : Math.round(Number(root.value)) + "%"
-            color: root.interactive ? Theme.surfaceVariantText : Theme.onSurface_38
-            font.pixelSize: Theme.fontSizeMedium
+            visible: root.interactive
+            text: root.value === null || root.value === undefined ? "—" : Math.round(Number(root.value)) + "%"
+            color: Theme.surfaceTextMedium
+            font.pixelSize: Theme.fontSizeSmall + 1
+            font.weight: Theme.fontWeightMedium
+            wrapMode: Text.NoWrap
         }
     }
 
-    DankSlider {
+    DsSlider {
         id: slider
-        width: parent.width
-        enabled: root.interactive && root.value !== null && root.value !== undefined
+        Layout.fillWidth: true
+        controlHeight: 24
         minimum: 0
         maximum: 100
         step: 5
-        showValue: false
-        opacity: root.interactive ? 1 : 0.35
-        fillColor: root.muted ? Theme.surfaceVariantText : Theme.primary
-        Binding on value {
-            when: !slider.isDragging
-            value: root.localValue
-            restoreMode: Binding.RestoreNone
-        }
+        interactive: root.interactive && root.value !== null && root.value !== undefined
+        value: root.localValue
+        fillColor: root.muted ? Theme.surfaceTextSecondary : Theme.primary
+        accessibleName: root.title
         onSliderValueChanged: newValue => {
             root.localValue = newValue;
             root.volumeRequested(newValue);

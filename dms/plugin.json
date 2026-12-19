@@ -2,7 +2,7 @@
   "id": "deviceSettings",
   "name": "Device Settings",
   "description": "Configure connected devices: XM headset and G-Wolves mice",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "author": "Manoj Goswami; DMS port by Luke T",
   "type": "widget",
   "capabilities": ["dankbar-widget", "audio", "bluetooth"],

@@ -15,15 +15,42 @@ PopoutComponent {
     detailsText: ""
     focus: true
 
+    readonly property bool linkActive: controller !== null && (controller.headsetState === "a2dp" || controller.headsetState === "hfp")
+    readonly property string codecText: controller && controller.info && controller.info.codec ? String(controller.info.codec) : ""
+    readonly property string codecChipText: {
+        if (!root.linkActive)
+            return "";
+        if (controller.headsetState === "hfp")
+            return "HFP";
+        return root.codecText.length > 0 ? root.codecText : "A2DP";
+    }
+    readonly property string batteryText: controller && controller.info && controller.info.battery !== null && controller.info.battery !== undefined
+        ? Number(controller.info.battery) + "%"
+        : ""
     readonly property string profileText: {
+        if (!controller)
+            return "";
         switch (controller.headsetState) {
-        case "a2dp": return "Music";
-        case "hfp": return "Call";
-        case "off": return "Standby";
-        case "none": return "Offline";
-        case "error": return "Error";
-        default: return "Loading";
+        case "a2dp": return tr("Music");
+        case "hfp": return tr("Call");
+        case "off": return tr("Standby");
+        case "none": return tr("Offline");
+        case "error": return tr("Error");
+        default: return tr("Loading");
         }
+    }
+    readonly property string hintText: controller && controller.headsetState === "hfp"
+        ? tr("Call uses HFP for the headset microphone. Playback quality is lower than Music.")
+        : tr("Music uses A2DP for high-quality playback. Switch to Call to use the headset microphone.")
+
+    function tr(text) {
+        return I18n.trFor("deviceSettings", text);
+    }
+
+    function toggleAbout() {
+        if (controller && controller.confirmVisible)
+            controller.cancelConfirm();
+        aboutVisible = !aboutVisible;
     }
 
     Shortcut {
@@ -83,347 +110,541 @@ PopoutComponent {
     ColumnLayout {
         id: mainView
         width: root.width
-        visible: !aboutVisible && !controller.confirmVisible
-        spacing: Theme.spacingM
+        visible: !root.aboutVisible && !controller.confirmVisible
+        spacing: 10
 
         RowLayout {
             Layout.fillWidth: true
-            implicitHeight: 52
-            spacing: Theme.spacingM
+            implicitHeight: 48
+            spacing: 12
 
             StyledRect {
                 Layout.preferredWidth: 48
                 Layout.preferredHeight: 48
-                radius: Theme.cornerRadiusS
-                color: Theme.primaryBackground
+                radius: 12
+                color: Theme.withAlpha(Theme.primary, 0.16)
 
                 DankIcon {
                     anchors.centerIn: parent
                     name: controller.iconName
-                    size: Theme.iconSizeLarge
-                    color: pluginRoot.stateColor
+                    size: 24
+                    color: pluginRoot ? pluginRoot.stateColor : Theme.primary
                 }
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: Theme.spacingXS
+                spacing: 4
 
-                StyledText {
+                RowLayout {
                     Layout.fillWidth: true
-                    text: controller.deviceName
-                    color: Theme.surfaceText
-                    font.pixelSize: Theme.fontSizeLarge
-                    font.weight: Theme.fontWeightBold
-                    elide: Text.ElideRight
+                    height: 22
+                    spacing: 8
+
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: controller.deviceName
+                        color: Theme.surfaceText
+                        font.pixelSize: Theme.fontSizeLarge + 1
+                        font.weight: Theme.fontWeightBold
+                        wrapMode: Text.NoWrap
+                        elide: Text.ElideRight
+                    }
+
+                    DsPill {
+                        visible: root.batteryText.length > 0
+                        text: root.batteryText
+                        iconName: "battery_full"
+                        iconColor: Theme.success
+                        foreground: Theme.success
+                        background: Theme.withAlpha(Theme.success, 0.16)
+                        fontWeight: Theme.fontWeightBold
+                    }
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: Theme.spacingXS
+                    height: 24
+                    spacing: 6
 
-                    StyledRect {
-                        implicitWidth: profileChipText.implicitWidth + Theme.spacingM * 2
-                        implicitHeight: 22
-                        radius: Theme.cornerRadiusS
-                        color: Theme.primaryBackground
-
-                        StyledText {
-                            id: profileChipText
-                            anchors.centerIn: parent
-                            text: root.profileText + (controller.info.codec ? " · " + controller.info.codec : "")
-                            color: pluginRoot.stateColor
-                            font.pixelSize: Theme.fontSizeSmall
-                        }
+                    DsPill {
+                        visible: root.linkActive
+                        text: root.tr("Bluetooth")
+                        iconName: "bluetooth"
+                        iconColor: Theme.surfaceTextSecondary
+                        foreground: Theme.surfaceTextSecondary
+                        background: Theme.withAlpha(Theme.outline, 0.22)
                     }
 
-                    StyledRect {
-                        visible: controller.info.battery !== null && controller.info.battery !== undefined
-                        implicitWidth: batteryChipText.implicitWidth + Theme.spacingM * 2
-                        implicitHeight: 22
-                        radius: Theme.cornerRadiusS
-                        color: Theme.surfaceContainerHigh
+                    DsPill {
+                        visible: root.linkActive && root.codecChipText.length > 0
+                        text: root.codecChipText
+                        foreground: Theme.primary
+                        background: Theme.withAlpha(Theme.primary, 0.16)
+                        fontWeight: Theme.fontWeightBold
+                    }
 
-                        StyledText {
-                            id: batteryChipText
-                            anchors.centerIn: parent
-                            text: "▣ " + Number(controller.info.battery) + "%"
-                            color: Theme.surfaceVariantText
-                            font.pixelSize: Theme.fontSizeSmall
-                        }
+                    DsPill {
+                        visible: !root.linkActive
+                        text: root.profileText
+                        foreground: pluginRoot ? pluginRoot.stateColor : Theme.surfaceTextSecondary
+                        background: Theme.withAlpha(Theme.outline, 0.22)
                     }
                 }
             }
 
-            DankButton {
-                text: controller.connected ? I18n.trFor("deviceSettings", "Disconnect") : I18n.trFor("deviceSettings", "Connect")
+            DsButton {
+                Layout.preferredWidth: 116
+                Layout.alignment: Qt.AlignVCenter
+                buttonHeight: 36
+                horizontalPadding: 8
+                backgroundColor: Theme.background
+                textColor: Theme.surfaceTextSecondary
+                borderColor: Theme.withAlpha(Theme.outline, 0.24)
+                iconName: controller.connected ? "link_off" : "link"
+                iconSize: 16
+                fontSize: Theme.fontSizeSmall
+                text: controller.connected ? root.tr("Disconnect") : root.tr("Connect")
                 enabled: controller.ableToRun && (controller.connected || controller.headsetState === "none")
-                busy: controller.pending && (controller.pending.label === "connect" || controller.pending.label === "disconnect")
-                minimumWidth: 0
+                busy: controller.pending !== null && controller.pending !== undefined && (controller.pending.label === "connect" || controller.pending.label === "disconnect")
                 onClicked: controller.doConnection()
-            }
-
-            DankActionButton {
-                iconName: "info"
-                tooltipText: I18n.trFor("deviceSettings", "About XM Headset")
-                onClicked: aboutVisible = true
             }
         }
 
-        RowLayout {
+        ColumnLayout {
             Layout.fillWidth: true
-            spacing: Theme.spacingM
+            spacing: 8
 
-            XmProfileCard {
-                title: I18n.trFor("deviceSettings", "Call")
-                subtitle: I18n.trFor("deviceSettings", "Mic + speaker")
-                iconName: "headset_mic"
-                active: controller.headsetState === "hfp"
-                accentColor: pluginRoot.stateColor
-                busy: controller.pending && controller.pending.label === "call"
-                interactive: controller.ableToSwitch
-                onClicked: controller.doCall()
+            RowLayout {
+                Layout.fillWidth: true
+                height: 58
+                spacing: 8
+
+                XmProfileCard {
+                    Layout.fillWidth: true
+                    title: root.tr("Call")
+                    subtitle: root.tr("Mic and speaker")
+                    iconName: "headset_mic"
+                    active: controller.headsetState === "hfp"
+                    accentColor: Theme.primary
+                    busy: controller.pending !== null && controller.pending !== undefined && controller.pending.label === "call"
+                    interactive: controller.ableToSwitch
+                    onClicked: controller.doCall()
+                }
+                XmProfileCard {
+                    Layout.fillWidth: true
+                    title: root.tr("Music")
+                    subtitle: root.tr("High-quality audio")
+                    iconName: "volume_up"
+                    active: controller.headsetState === "a2dp"
+                    accentColor: Theme.primary
+                    busy: controller.pending !== null && controller.pending !== undefined && controller.pending.label === "music"
+                    interactive: controller.ableToSwitch
+                    onClicked: controller.doMusic()
+                }
             }
-            XmProfileCard {
-                title: I18n.trFor("deviceSettings", "Music")
-                subtitle: I18n.trFor("deviceSettings", "Hi-fi, no mic")
-                iconName: "volume_up"
-                active: controller.headsetState === "a2dp"
-                accentColor: pluginRoot.stateColor
-                busy: controller.pending && controller.pending.label === "music"
-                interactive: controller.ableToSwitch
-                onClicked: controller.doMusic()
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                DankIcon {
+                    Layout.alignment: Qt.AlignTop
+                    Layout.topMargin: 1
+                    name: "info"
+                    size: 15
+                    color: Theme.surfaceTextSecondary
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: root.hintText
+                    color: Theme.surfaceTextSecondary
+                    font.pixelSize: Theme.fontSizeSmall
+                    wrapMode: Text.WordWrap
+                }
             }
         }
 
         StyledText {
             Layout.fillWidth: true
-            visible: pluginRoot.showText && controller.message.length > 0
+            visible: pluginRoot !== null && pluginRoot !== undefined && pluginRoot.showText && controller.message.length > 0
             text: controller.message
             color: Theme.info
             font.pixelSize: Theme.fontSizeSmall
             wrapMode: Text.WordWrap
         }
 
-        StyledRect {
+        DsCard {
             Layout.fillWidth: true
-            implicitHeight: volumeContent.childrenRect.height + Theme.spacingM * 2
-            radius: Theme.cornerRadius
-            color: Theme.surfaceContainerHigh
+            padding: 12
+            contentSpacing: 10
 
-            Column {
-                id: volumeContent
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
-                anchors.margins: Theme.spacingM
-                spacing: Theme.spacingXS
+            XmVolumeRow {
+                Layout.fillWidth: true
+                title: root.tr("Speaker")
+                iconName: "volume_up"
+                mutedIconName: "volume_off"
+                value: controller.info.speaker_volume
+                muted: controller.info.speaker_muted === true
+                interactive: controller.connected
+                onVolumeRequested: value => controller.setVolume("speaker", value)
+                onMuteRequested: muted => controller.setMute("speaker", muted)
+            }
 
-                XmVolumeRow {
-                    title: I18n.trFor("deviceSettings", "Speaker")
-                    iconName: "volume_up"
-                    mutedIconName: "volume_off"
-                    value: controller.info.speaker_volume
-                    muted: controller.info.speaker_muted === true
-                    interactive: controller.connected
-                    onVolumeRequested: value => controller.setVolume("speaker", value)
-                    onMuteRequested: muted => controller.setMute("speaker", muted)
-                }
-                XmVolumeRow {
-                    title: I18n.trFor("deviceSettings", "Microphone")
-                    iconName: "mic"
-                    mutedIconName: "mic_off"
-                    value: controller.info.mic_volume
-                    muted: controller.info.mic_muted === true
-                    interactive: controller.headsetState === "hfp" || controller.testing
-                    unavailableText: I18n.trFor("deviceSettings", "Call profile only")
-                    onVolumeRequested: value => controller.setVolume("mic", value)
-                    onMuteRequested: muted => controller.setMute("mic", muted)
-                }
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Theme.withAlpha(Theme.outline, 0.24)
+            }
+
+            XmVolumeRow {
+                Layout.fillWidth: true
+                title: root.tr("Microphone")
+                iconName: "mic"
+                mutedIconName: "mic_off"
+                value: controller.info.mic_volume
+                muted: controller.info.mic_muted === true
+                interactive: controller.headsetState === "hfp" || controller.testing
+                unavailableText: root.tr("Call only")
+                onVolumeRequested: value => controller.setVolume("mic", value)
+                onMuteRequested: muted => controller.setMute("mic", muted)
             }
         }
 
         XmMicTestPanel {
+            Layout.fillWidth: true
             controller: root.controller
             onTestRequested: root.controller.doTest()
         }
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: Theme.spacingM
+            spacing: 8
 
-            DankButton {
+            DsButton {
                 Layout.fillWidth: true
-                text: I18n.trFor("deviceSettings", "Reconnect")
+                buttonHeight: 40
+                backgroundColor: Theme.background
+                textColor: Theme.surfaceTextMedium
+                borderColor: Theme.withAlpha(Theme.outline, 0.24)
                 iconName: "refresh"
+                iconSize: 16
+                text: root.tr("Reconnect")
                 enabled: controller.ableToRun
-                busy: controller.pending && controller.pending.label === "reconnect"
-                backgroundColor: Theme.surfaceContainerHigh
-                textColor: Theme.surfaceText
-                buttonHeight: Theme.buttonHeightM
+                busy: controller.pending !== null && controller.pending !== undefined && controller.pending.label === "reconnect"
                 onClicked: controller.doReset()
             }
-            DankButton {
+            DsButton {
                 Layout.fillWidth: true
-                text: I18n.trFor("deviceSettings", "Fix for meeting")
-                iconName: "build"
-                enabled: controller.ableToRun
-                busy: controller.pending && controller.pending.label === "fix"
-                backgroundColor: Theme.withAlpha(Theme.success, 0.16)
+                buttonHeight: 40
+                backgroundColor: Theme.withAlpha(Theme.success, 0.14)
                 textColor: Theme.success
-                buttonHeight: Theme.buttonHeightM
+                borderColor: Theme.withAlpha(Theme.success, 0.24)
+                iconName: "build"
+                iconSize: 16
+                text: root.tr("Fix for meeting")
+                enabled: controller.ableToRun
+                busy: controller.pending !== null && controller.pending !== undefined && controller.pending.label === "fix"
                 onClicked: controller.doFix()
             }
         }
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: Theme.spacingS
+            height: 28
+            spacing: 12
 
-            DankButton {
-                Layout.fillWidth: true
-                text: I18n.trFor("deviceSettings", "Restore audio defaults")
-                iconName: "restart_alt"
-                enabled: controller.ableToRun
+            DsButton {
+                Layout.alignment: Qt.AlignVCenter
+                buttonHeight: 28
+                horizontalPadding: 5
                 backgroundColor: "transparent"
+                borderColor: "transparent"
                 textColor: Theme.surfaceVariantText
-                minimumWidth: 0
-                buttonHeight: Theme.buttonHeightXS
+                iconName: "restart_alt"
+                iconSize: 14
+                fontSize: Theme.fontSizeSmall - 1
+                text: root.tr("Restore audio defaults")
+                enabled: controller.ableToRun
                 onClicked: controller.doRestoreDefaults(pluginRoot.confirmReset)
             }
-            DankButton {
+
+            Item {
                 Layout.fillWidth: true
-                text: "via xm"
-                iconName: "terminal"
-                backgroundColor: "transparent"
-                textColor: Theme.surfaceVariantText
-                minimumWidth: 0
-                buttonHeight: Theme.buttonHeightXS
-                onClicked: aboutVisible = true
             }
-            DankButton {
-                Layout.fillWidth: true
-                text: "Manoj Goswami"
-                iconName: "person"
+
+            DsButton {
+                Layout.alignment: Qt.AlignVCenter
+                buttonHeight: 28
+                horizontalPadding: 5
                 backgroundColor: "transparent"
+                borderColor: "transparent"
                 textColor: Theme.surfaceVariantText
-                minimumWidth: 0
-                buttonHeight: Theme.buttonHeightXS
+                iconName: "terminal"
+                iconSize: 14
+                fontSize: Theme.fontSizeSmall - 1
+                text: "via xm"
+                onClicked: root.aboutVisible = true
+            }
+
+            DsButton {
+                Layout.alignment: Qt.AlignVCenter
+                buttonHeight: 28
+                horizontalPadding: 5
+                backgroundColor: "transparent"
+                borderColor: "transparent"
+                textColor: Theme.surfaceVariantText
+                iconName: "person"
+                iconSize: 14
+                fontSize: Theme.fontSizeSmall - 1
+                text: "Manoj Goswami"
+                onClicked: Qt.openUrlExternally("https://github.com/manojpgoswamigit/xm-mic-audio-fix")
+            }
+        }
+    }
+
+    ColumnLayout {
+        id: aboutView
+        width: root.width
+        visible: root.aboutVisible && !controller.confirmVisible
+        spacing: 10
+
+        StyledText {
+            Layout.fillWidth: true
+            text: root.tr("About") + " " + controller.deviceName
+            color: Theme.surfaceText
+            font.pixelSize: Theme.fontSizeLarge + 1
+            font.weight: Theme.fontWeightBold
+            wrapMode: Text.NoWrap
+            elide: Text.ElideRight
+        }
+
+        DsCard {
+            Layout.fillWidth: true
+            padding: 12
+            contentSpacing: 0
+
+            DsDetailRow {
+                labelText: root.tr("Model")
+                valueText: controller.deviceName
+            }
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Theme.withAlpha(Theme.outline, 0.24)
+            }
+            DsDetailRow {
+                labelText: root.tr("Connection")
+                valueText: controller.connected ? root.tr("Bluetooth Classic") : root.tr("Disconnected")
+            }
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Theme.withAlpha(Theme.outline, 0.24)
+            }
+            DsDetailRow {
+                labelText: root.tr("Codec")
+                valueText: root.codecText.length > 0 ? root.codecText : "—"
+            }
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Theme.withAlpha(Theme.outline, 0.24)
+            }
+            DsDetailRow {
+                labelText: root.tr("Battery")
+                valueText: root.batteryText.length > 0 ? root.batteryText : "—"
+            }
+        }
+
+        StyledRect {
+            Layout.fillWidth: true
+            radius: 14
+            color: Theme.withAlpha(Theme.primary, 0.16)
+            implicitHeight: calloutRow.implicitHeight + 24
+
+            RowLayout {
+                id: calloutRow
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: 12
+                spacing: 10
+
+                DankIcon {
+                    Layout.alignment: Qt.AlignTop
+                    Layout.topMargin: 1
+                    name: "info"
+                    size: 17
+                    color: Theme.primary
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: root.tr("One Bluetooth Classic connection cannot provide simultaneous high-quality A2DP game audio and HFP microphone audio. Music disables the XM microphone; Call enables it with lower-quality playback.")
+                    color: Theme.surfaceTextSecondary
+                    font.pixelSize: Theme.fontSizeSmall
+                    wrapMode: Text.WordWrap
+                }
+            }
+        }
+
+        DsCard {
+            Layout.fillWidth: true
+            padding: 12
+            contentSpacing: 10
+
+            StyledText {
+                text: root.tr("Keyboard shortcuts")
+                color: Theme.surfaceTextSecondary
+                font.pixelSize: Theme.fontSizeSmall - 1
+                font.weight: Theme.fontWeightMedium
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 12
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+
+                    DsShortcut {
+                        keyText: "C"
+                        label: root.tr("Call")
+                    }
+                    DsShortcut {
+                        keyText: "T"
+                        label: root.tr("Test mic")
+                    }
+                    DsShortcut {
+                        keyText: "D"
+                        label: root.tr("Toggle connection")
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+
+                    DsShortcut {
+                        keyText: "M"
+                        label: root.tr("Music")
+                    }
+                    DsShortcut {
+                        keyText: "F"
+                        label: root.tr("Fix meeting")
+                    }
+                    DsShortcut {
+                        keyText: "R"
+                        label: root.tr("Reconnect")
+                    }
+                }
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
+
+            DsButton {
+                Layout.fillWidth: true
+                buttonHeight: 40
+                backgroundColor: Theme.background
+                textColor: Theme.surfaceText
+                borderColor: Theme.withAlpha(Theme.outline, 0.24)
+                iconName: "arrow_back"
+                iconSize: 16
+                text: root.tr("Back")
+                onClicked: root.aboutVisible = false
+            }
+            DsButton {
+                Layout.fillWidth: true
+                buttonHeight: 40
+                backgroundColor: Theme.primary
+                textColor: Theme.primaryText
+                iconName: "open_in_new"
+                iconSize: 16
+                text: "GitHub"
                 onClicked: Qt.openUrlExternally("https://github.com/manojpgoswamigit/xm-mic-audio-fix")
             }
         }
     }
 
     StyledRect {
-        width: root.width
-        visible: aboutVisible
-        implicitHeight: aboutContent.implicitHeight + Theme.spacingL * 2
-        radius: Theme.cornerRadius
-        color: Theme.surfaceContainerHigh
-
-        ColumnLayout {
-            id: aboutContent
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.top: parent.top
-            anchors.margins: Theme.spacingL
-            spacing: Theme.spacingM
-
-            StyledText {
-                text: I18n.trFor("deviceSettings", "About XM Headset")
-                color: Theme.surfaceText
-                font.pixelSize: Theme.fontSizeLarge
-                font.weight: Theme.fontWeightBold
-            }
-            StyledText {
-                Layout.fillWidth: true
-                text: controller.deviceName + "\n" + controller.statusLine + (controller.detailLine.length > 0 ? "\n" + controller.detailLine : "")
-                color: Theme.surfaceVariantText
-                font.pixelSize: Theme.fontSizeSmall
-                wrapMode: Text.WordWrap
-            }
-            StyledText {
-                Layout.fillWidth: true
-                text: I18n.trFor("deviceSettings", "One Bluetooth Classic connection cannot provide simultaneous high-quality A2DP game audio and HFP microphone audio. Music disables the XM microphone; Call enables it with lower-quality playback.")
-                color: Theme.surfaceText
-                font.pixelSize: Theme.fontSizeSmall
-                wrapMode: Text.WordWrap
-            }
-            StyledText {
-                Layout.fillWidth: true
-                text: "C  Call\nM  Music\nT  Test microphone\nD  Connect / disconnect\nR  Reconnect\nF  Fix for meeting\nEsc  Close / cancel"
-                color: Theme.surfaceVariantText
-                font.family: Theme.monoFontFamily
-                font.pixelSize: Theme.fontSizeSmall
-            }
-            StyledText {
-                Layout.fillWidth: true
-                text: I18n.trFor("deviceSettings", "Native DMS/Quickshell port of Manoj Goswami's MIT-licensed XM widget. The xm backend performs all PipeWire and BlueZ operations.")
-                color: Theme.surfaceVariantText
-                font.pixelSize: Theme.fontSizeSmall
-                wrapMode: Text.WordWrap
-            }
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: Theme.spacingS
-                DankButton {
-                    Layout.fillWidth: true
-                    text: I18n.trFor("deviceSettings", "Back")
-                    onClicked: aboutVisible = false
-                }
-                DankButton {
-                    Layout.fillWidth: true
-                    text: "GitHub"
-                    iconName: "open_in_new"
-                    onClicked: Qt.openUrlExternally("https://github.com/manojpgoswamigit/xm-mic-audio-fix")
-                }
-            }
-        }
-    }
-
-    StyledRect {
+        id: confirmCard
         width: root.width
         visible: controller.confirmVisible
-        implicitHeight: confirmContent.implicitHeight + Theme.spacingL * 2
-        radius: Theme.cornerRadius
-        color: Theme.warningHover
+        implicitHeight: confirmContent.implicitHeight + 32
+        radius: 14
+        color: Theme.withAlpha(Theme.warning, 0.14)
         border.width: 1
-        border.color: Theme.warning
+        border.color: Theme.withAlpha(Theme.warning, 0.32)
 
         ColumnLayout {
             id: confirmContent
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: Theme.spacingL
-            spacing: Theme.spacingM
+            anchors.margins: 16
+            spacing: 12
 
-            StyledText {
-                text: controller.confirmTitle
-                color: Theme.warning
-                font.pixelSize: Theme.fontSizeLarge
-                font.weight: Theme.fontWeightBold
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+
+                StyledRect {
+                    Layout.preferredWidth: 36
+                    Layout.preferredHeight: 36
+                    radius: 10
+                    color: Theme.withAlpha(Theme.warning, 0.18)
+
+                    DankIcon {
+                        anchors.centerIn: parent
+                        name: "restart_alt"
+                        size: 18
+                        color: Theme.warning
+                    }
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: controller.confirmTitle
+                    color: Theme.warning
+                    font.pixelSize: Theme.fontSizeLarge
+                    font.weight: Theme.fontWeightBold
+                    wrapMode: Text.WordWrap
+                }
             }
+
             StyledText {
                 Layout.fillWidth: true
                 text: controller.confirmBody
-                color: Theme.surfaceText
+                color: Theme.surfaceTextSecondary
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.WordWrap
             }
+
             RowLayout {
                 Layout.fillWidth: true
-                spacing: Theme.spacingS
-                DankButton {
+                spacing: 8
+
+                DsButton {
                     Layout.fillWidth: true
-                    text: I18n.trFor("deviceSettings", "Cancel")
+                    buttonHeight: 40
+                    backgroundColor: Theme.background
+                    textColor: Theme.surfaceText
+                    borderColor: Theme.withAlpha(Theme.outline, 0.24)
+                    text: root.tr("Cancel")
                     onClicked: controller.cancelConfirm()
                 }
-                DankButton {
+                DsButton {
                     Layout.fillWidth: true
-                    text: I18n.trFor("deviceSettings", "Restore defaults")
+                    buttonHeight: 40
                     backgroundColor: Theme.warning
-                    textColor: Theme.background
+                    textColor: Theme.primaryText
+                    text: root.tr("Restore defaults")
                     onClicked: controller.runResetDefaults()
                 }
             }
