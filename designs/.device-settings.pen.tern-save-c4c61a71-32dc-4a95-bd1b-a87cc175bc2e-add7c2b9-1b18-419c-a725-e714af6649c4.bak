@@ -1,0 +1,3558 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Device Settings",
+      "children": [
+        {
+          "type": "text",
+          "id": "V6tB3",
+          "x": 0,
+          "y": 18,
+          "name": "Caption — Headset — Music (connected)",
+          "fill": "#9A9AA5",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "content": "Headset — Music (connected)"
+        },
+        {
+          "type": "frame",
+          "id": "lxsAT",
+          "x": 0,
+          "y": 56,
+          "name": "Headset — Music (connected)",
+          "width": 440,
+          "stroke": "#2B2B39",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "#16161D",
+          "cornerRadius": 12,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "axhsO",
+              "name": "Device tabs",
+              "width": "fill_container",
+              "height": 56,
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cz6cf",
+                  "name": "Headset tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#7E9CD8",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "K9kQdB",
+                      "name": "Headset tab selected check",
+                      "width": 16,
+                      "height": 16,
+                      "library": "Material Symbols Rounded",
+                      "icon": "check",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "t05uKd",
+                      "name": "Headset tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "headset_mic",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vTcUf",
+                      "name": "Headset tab label",
+                      "fill": "#1F1F28",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Headset"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pZgjM",
+                  "name": "Mouse tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#4A4D70",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "o6uVv",
+                      "name": "Mouse tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "mouse",
+                      "fill": "#DCD7BA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "CCJ3H",
+                      "name": "Mouse tab label",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Mouse"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "C39JNW",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tarrC",
+                  "name": "Headset header",
+                  "width": "fill_container",
+                  "height": 52,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qdSx7",
+                      "name": "Icon tile",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#1A1B25",
+                      "cornerRadius": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "ifGsy",
+                          "name": "Icon",
+                          "width": 32,
+                          "height": 32,
+                          "library": "Material Symbols Rounded",
+                          "icon": "headset_mic",
+                          "fill": "#7E9CD8"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xnYxn",
+                      "name": "Headset identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "S6bHu",
+                          "name": "Device name",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "content": "WH-1000XM4"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "y7Dy1",
+                          "name": "Status chips",
+                          "height": 22,
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "caghm",
+                              "name": "Profile chip",
+                              "height": 22,
+                              "fill": "#1A1B25",
+                              "cornerRadius": 3,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "C04LD",
+                                  "name": "Profile chip text",
+                                  "fill": "#7E9CD8",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "400",
+                                  "content": "Music · LDAC"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "i9ir6Y",
+                              "name": "Battery chip",
+                              "height": 22,
+                              "fill": "#223249",
+                              "cornerRadius": 3,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "qgsnk",
+                                  "name": "Battery chip text",
+                                  "fill": "#727169",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 12,
+                                  "fontWeight": "400",
+                                  "content": "▣ 80%"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "l1cwIW",
+                      "name": "Disconnect button",
+                      "width": 104,
+                      "height": 40,
+                      "fill": "#7E9CD8",
+                      "cornerRadius": 8,
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HrPbZ",
+                          "name": "Disconnect button label",
+                          "fill": "#1F1F28",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "Disconnect"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JSyUf",
+                      "name": "info action",
+                      "width": 40,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "B8BTdC",
+                          "name": "info icon",
+                          "width": 24,
+                          "height": 24,
+                          "library": "Material Symbols Rounded",
+                          "icon": "info",
+                          "fill": "#727169"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ha21u",
+                  "name": "Profile choices",
+                  "width": "fill_container",
+                  "height": 74,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "PBZcT",
+                      "name": "Call profile card",
+                      "width": 198,
+                      "height": 74,
+                      "fill": "#223249",
+                      "cornerRadius": 5,
+                      "gap": 12,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "zyjpA",
+                          "name": "Call icon",
+                          "width": 32,
+                          "height": 32,
+                          "library": "Material Symbols Rounded",
+                          "icon": "headset_mic",
+                          "fill": "#727169"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UqmDx",
+                          "name": "Call text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "A6tcSv",
+                              "name": "Call title",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "content": "Call"
+                            },
+                            {
+                              "type": "text",
+                              "id": "rkkjU",
+                              "name": "Call subtitle",
+                              "fill": "#727169",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 12,
+                              "fontWeight": "400",
+                              "content": "Mic + speaker"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qHZ4O",
+                      "name": "Music profile card",
+                      "width": 198,
+                      "height": 74,
+                      "stroke": "#7E9CD8",
+                      "strokeWidth": 2,
+                      "strokeAlignment": "inner",
+                      "fill": "#1A1B25",
+                      "cornerRadius": 5,
+                      "gap": 12,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "hdpNs",
+                          "name": "Music icon",
+                          "width": 32,
+                          "height": 32,
+                          "library": "Material Symbols Rounded",
+                          "icon": "volume_up",
+                          "fill": "#7E9CD8"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "G95w4C",
+                          "name": "Music text",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "APjKf",
+                              "name": "Music title",
+                              "fill": "#7E9CD8",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "content": "Music"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Q7EN6X",
+                              "name": "Music subtitle",
+                              "fill": "#7E9CD8",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 12,
+                              "fontWeight": "400",
+                              "content": "Hi-fi, no mic"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Mgwg2",
+                          "name": "Music active check badge",
+                          "width": 24,
+                          "height": 24,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "lbA23",
+                              "name": "Music active check",
+                              "width": 16,
+                              "height": 16,
+                              "library": "Material Symbols Rounded",
+                              "icon": "check",
+                              "fill": "#1F1F28"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MxKB1",
+                  "name": "Volume card",
+                  "width": "fill_container",
+                  "fill": "#223249",
+                  "cornerRadius": 5,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zDL93",
+                      "name": "Speaker volume row",
+                      "width": "fill_container",
+                      "height": 108,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tH104",
+                          "name": "Speaker header",
+                          "width": "fill_container",
+                          "height": 56,
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "qUvPE",
+                              "name": "Speaker mute button",
+                              "width": 56,
+                              "height": 56,
+                              "fill": "#1A1B25",
+                              "cornerRadius": 11,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "ALsO8",
+                                  "name": "Speaker mute icon",
+                                  "width": 24,
+                                  "height": 24,
+                                  "library": "Material Symbols Rounded",
+                                  "icon": "volume_up",
+                                  "fill": "#7E9CD8"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Y3SKXV",
+                              "name": "Speaker label",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "Speaker"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TM8FW",
+                              "name": "Speaker spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "f2AD4p",
+                              "name": "Speaker value",
+                              "fill": "#727169",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "37%"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fw2nJ",
+                          "name": "Speaker slider",
+                          "width": 384,
+                          "height": 48,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "iCJkV",
+                              "x": 0,
+                              "y": 16,
+                              "name": "Speaker slider active track",
+                              "width": 134.6,
+                              "height": 16,
+                              "fill": "#7E9CD8",
+                              "cornerRadius": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "R76q2",
+                              "x": 150.6,
+                              "y": 16,
+                              "name": "Speaker slider inactive track",
+                              "width": 233.4,
+                              "height": 16,
+                              "fill": "#4A4D70",
+                              "cornerRadius": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "te5vi",
+                              "x": 140.6,
+                              "y": 2,
+                              "name": "Speaker slider handle",
+                              "width": 4,
+                              "height": 44,
+                              "fill": "#7E9CD8",
+                              "cornerRadius": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F4IMN",
+                      "name": "Microphone volume row",
+                      "width": "fill_container",
+                      "height": 108,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "KPAYy",
+                          "name": "Microphone header",
+                          "width": "fill_container",
+                          "height": 56,
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yE0JD",
+                              "name": "Microphone mute button",
+                              "width": 56,
+                              "height": 56,
+                              "fill": "#384656",
+                              "cornerRadius": 11,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "UM52k",
+                                  "name": "Microphone mute icon",
+                                  "width": 24,
+                                  "height": 24,
+                                  "library": "Material Symbols Rounded",
+                                  "icon": "mic",
+                                  "fill": "#7F8794"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "C5Lsc0",
+                              "name": "Microphone label",
+                              "fill": "#6F7270",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "Microphone"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "tu7o0",
+                              "name": "Microphone spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "KMXST",
+                              "name": "Microphone value",
+                              "fill": "#6F7270",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "Call profile only"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "d5roDl",
+                          "name": "Microphone slider",
+                          "width": 384,
+                          "height": 48,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "GA2wm",
+                              "x": 10,
+                              "y": 16,
+                              "name": "Microphone slider inactive track",
+                              "width": 374,
+                              "height": 16,
+                              "fill": "#27364A",
+                              "cornerRadius": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "id": "Vvb1z",
+                              "x": 0,
+                              "y": 2,
+                              "name": "Microphone slider handle",
+                              "width": 4,
+                              "height": 44,
+                              "fill": "#3B4858",
+                              "cornerRadius": 2
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Xm5Si",
+                  "name": "Microphone check card",
+                  "width": "fill_container",
+                  "fill": "#223249",
+                  "cornerRadius": 5,
+                  "gap": 12,
+                  "padding": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "WvlCs",
+                      "name": "Mic check text",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f6HRoA",
+                          "name": "Mic check title",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "Microphone check"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mGRdy",
+                          "name": "Mic check description",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "content": "Switches to Call automatically, then tests"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wyTOI",
+                      "name": "Test button",
+                      "width": 86,
+                      "height": 40,
+                      "fill": "#7E9CD8",
+                      "cornerRadius": 8,
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "RmeMR",
+                          "name": "Test button icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "Material Symbols Rounded",
+                          "icon": "mic",
+                          "fill": "#1F1F28"
+                        },
+                        {
+                          "type": "text",
+                          "id": "t6uzlH",
+                          "name": "Test button label",
+                          "fill": "#1F1F28",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "Test"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Oyxsi",
+                  "name": "Action buttons",
+                  "width": "fill_container",
+                  "height": 56,
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OREqM",
+                      "name": "Reconnect button",
+                      "width": 198,
+                      "height": 56,
+                      "fill": "#223249",
+                      "cornerRadius": 11,
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "YPx7v",
+                          "name": "Reconnect button icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "Material Symbols Rounded",
+                          "icon": "refresh",
+                          "fill": "#DCD7BA"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WHnnj",
+                          "name": "Reconnect button label",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "Reconnect"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d3ftn3",
+                      "name": "Fix for meeting button",
+                      "width": 198,
+                      "height": 56,
+                      "fill": "#1E2E25",
+                      "cornerRadius": 11,
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "akzGL",
+                          "name": "Fix for meeting button icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "Material Symbols Rounded",
+                          "icon": "build",
+                          "fill": "#4CAF50"
+                        },
+                        {
+                          "type": "text",
+                          "id": "thxZY",
+                          "name": "Fix for meeting button label",
+                          "fill": "#4CAF50",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "Fix for meeting"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Wn1gb",
+                  "name": "Footer links",
+                  "width": "fill_container",
+                  "height": 32,
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "V8D4A",
+                      "name": "Restore audio defaults link",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 4,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "I4wuM",
+                          "name": "Restore audio defaults icon",
+                          "width": 16,
+                          "height": 16,
+                          "library": "Material Symbols Rounded",
+                          "icon": "restart_alt",
+                          "fill": "#727169"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WIMim",
+                          "name": "Restore audio defaults label",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "Restore audio defaults"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WcSqQ",
+                      "name": "via xm link",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 4,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "k7Qdq",
+                          "name": "via xm icon",
+                          "width": 16,
+                          "height": 16,
+                          "library": "Material Symbols Rounded",
+                          "icon": "terminal",
+                          "fill": "#727169"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jN0M5",
+                          "name": "via xm label",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "via xm"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yRAFQ",
+                      "name": "Manoj Goswami link",
+                      "width": "fill_container",
+                      "height": 32,
+                      "gap": 4,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "rXWze",
+                          "name": "Manoj Goswami icon",
+                          "width": 16,
+                          "height": 16,
+                          "library": "Material Symbols Rounded",
+                          "icon": "person",
+                          "fill": "#727169"
+                        },
+                        {
+                          "type": "text",
+                          "id": "T0xBM",
+                          "name": "Manoj Goswami label",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "content": "Manoj Goswami"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "L8CUG",
+          "x": 500,
+          "y": 18,
+          "name": "Caption — Mouse — Ready (default)",
+          "fill": "#9A9AA5",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "content": "Mouse — Ready (default)"
+        },
+        {
+          "type": "frame",
+          "id": "xmOjF",
+          "x": 500,
+          "y": 56,
+          "name": "Mouse — Ready (default)",
+          "width": 440,
+          "stroke": "#2B2B39",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "#16161D",
+          "cornerRadius": 12,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "I94IsR",
+              "name": "Device tabs",
+              "width": "fill_container",
+              "height": 56,
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ngNaK",
+                  "name": "Headset tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#4A4D70",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "zhSB5",
+                      "name": "Headset tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "headset_mic",
+                      "fill": "#DCD7BA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "WsVFP",
+                      "name": "Headset tab label",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Headset"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BGZ8p",
+                  "name": "Mouse tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#7E9CD8",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "rKA6i",
+                      "name": "Mouse tab selected check",
+                      "width": 16,
+                      "height": 16,
+                      "library": "Material Symbols Rounded",
+                      "icon": "check",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "a7u68E",
+                      "name": "Mouse tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "mouse",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "text",
+                      "id": "d4PXJb",
+                      "name": "Mouse tab label",
+                      "fill": "#1F1F28",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Mouse"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "s5GKqe",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DpNkl",
+                  "name": "Mouse header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qKUj4",
+                      "name": "Icon tile",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#1A1B25",
+                      "cornerRadius": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "kDdj7",
+                          "name": "Icon",
+                          "width": 32,
+                          "height": 32,
+                          "library": "Material Symbols Rounded",
+                          "icon": "mouse",
+                          "fill": "#7E9CD8"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v1PgI",
+                      "name": "Mouse identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CbAJ3",
+                          "name": "Device name",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "content": "G-Wolves Fenrir Pro"
+                        },
+                        {
+                          "type": "text",
+                          "id": "MtWkS",
+                          "name": "Status line",
+                          "fill": "#7E9CD8",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "2.4 GHz receiver · 95%"
+                        },
+                        {
+                          "type": "text",
+                          "id": "aJHkD",
+                          "name": "Detail line",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "content": "800 DPI · 1000 Hz · Mouse v5.11 · Receiver 5.02"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pOTMi",
+                      "name": "refresh action",
+                      "width": 32,
+                      "height": 32,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "p6Kh8",
+                          "name": "refresh icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "Material Symbols Rounded",
+                          "icon": "refresh",
+                          "fill": "#727169"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rUZ35",
+                  "name": "Mouse controls card",
+                  "width": "fill_container",
+                  "fill": "#223249",
+                  "cornerRadius": 5,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "nnOJn",
+                      "name": "DPI header",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JFVrs",
+                          "name": "DPI label",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "DPI"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bEAhm",
+                          "name": "DPI spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "w1vIbE",
+                          "name": "DPI value",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "800 DPI"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Wo79m",
+                      "name": "DPI slider",
+                      "width": 384,
+                      "height": 48,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "ScdM3",
+                          "x": 0,
+                          "y": 16,
+                          "name": "DPI slider active track",
+                          "width": 4.981999999999999,
+                          "height": 16,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 3
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "LbyuE",
+                          "x": 20.982,
+                          "y": 16,
+                          "name": "DPI slider inactive track",
+                          "width": 363.01800000000003,
+                          "height": 16,
+                          "fill": "#4A4D70",
+                          "cornerRadius": 3
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "TgvvH",
+                          "x": 10.982,
+                          "y": 2,
+                          "name": "DPI slider handle",
+                          "width": 4,
+                          "height": 44,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dqkV0",
+                      "name": "Polling rate row",
+                      "width": "fill_container",
+                      "height": 40,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f4eak",
+                          "name": "Polling rate label",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "Polling rate"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g88Ez",
+                          "name": "Polling rate spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "f883n",
+                          "name": "Polling rate dropdown",
+                          "width": 168,
+                          "height": 40,
+                          "stroke": "#49454F",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "#223249",
+                          "cornerRadius": 2,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hRj8l",
+                              "x": 16,
+                              "y": 10,
+                              "name": "Polling rate dropdown value",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "1000 Hz"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "NFTCR",
+                              "x": 136,
+                              "y": 8,
+                              "name": "Polling rate dropdown arrow",
+                              "width": 24,
+                              "height": 24,
+                              "library": "Material Symbols Rounded",
+                              "icon": "arrow_drop_down",
+                              "fill": "#727169"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M0V4mH",
+                      "name": "Lift-off distance row",
+                      "width": "fill_container",
+                      "height": 40,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "amEi5",
+                          "name": "Lift-off distance label",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "Lift-off distance"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Xt92R",
+                          "name": "Lift-off distance spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dUFr5",
+                          "name": "Lift-off distance dropdown",
+                          "width": 168,
+                          "height": 40,
+                          "stroke": "#49454F",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "#223249",
+                          "cornerRadius": 2,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Y9Ltq0",
+                              "x": 16,
+                              "y": 10,
+                              "name": "Lift-off distance dropdown value",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "Low"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "C5Khcp",
+                              "x": 136,
+                              "y": 8,
+                              "name": "Lift-off distance dropdown arrow",
+                              "width": 24,
+                              "height": 24,
+                              "library": "Material Symbols Rounded",
+                              "icon": "arrow_drop_down",
+                              "fill": "#727169"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rBLf7",
+                      "name": "Tuning section",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MvGp1",
+                          "name": "Tuning header",
+                          "width": "fill_container",
+                          "height": 56,
+                          "fill": "#16161D",
+                          "cornerRadius": 6,
+                          "gap": 12,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "OmCYn",
+                              "name": "Tuning title",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "Tuning"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YVU8J",
+                              "name": "Tuning spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "path",
+                              "id": "v2tzGP",
+                              "name": "Tuning chevron",
+                              "width": 24,
+                              "height": 24,
+                              "stroke": "#727169",
+                              "strokeWidth": 2,
+                              "strokeLinecap": "round",
+                              "strokeLinejoin": "round",
+                              "fill": "#00000000",
+                              "geometry": "M6 9l6 6 6-6",
+                              "viewBox": [
+                                0,
+                                0,
+                                24,
+                                24
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "B9YKE",
+                      "name": "Button mapping section",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "k87Ll",
+                          "name": "Button mapping header",
+                          "width": "fill_container",
+                          "height": 56,
+                          "fill": "#16161D",
+                          "cornerRadius": 6,
+                          "gap": 12,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QkLa1",
+                              "name": "Button mapping title",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "Button mapping"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "iYQf0",
+                              "name": "Button mapping spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "path",
+                              "id": "jCPXL",
+                              "name": "Button mapping chevron",
+                              "width": 24,
+                              "height": 24,
+                              "stroke": "#727169",
+                              "strokeWidth": 2,
+                              "strokeLinecap": "round",
+                              "strokeLinejoin": "round",
+                              "fill": "#00000000",
+                              "geometry": "M6 9l6 6 6-6",
+                              "viewBox": [
+                                0,
+                                0,
+                                24,
+                                24
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "sqlXa",
+          "x": 1000,
+          "y": 18,
+          "name": "Caption — Mouse — Asleep",
+          "fill": "#9A9AA5",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "content": "Mouse — Asleep"
+        },
+        {
+          "type": "frame",
+          "id": "vNxnN",
+          "x": 1000,
+          "y": 56,
+          "name": "Mouse — Asleep",
+          "width": 440,
+          "stroke": "#2B2B39",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "#16161D",
+          "cornerRadius": 12,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "XqXl7",
+              "name": "Device tabs",
+              "width": "fill_container",
+              "height": 56,
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "WN4OE",
+                  "name": "Headset tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#4A4D70",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "RDvfa",
+                      "name": "Headset tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "headset_mic",
+                      "fill": "#DCD7BA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eZzxi",
+                      "name": "Headset tab label",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Headset"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "S5KUb",
+                  "name": "Mouse tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#7E9CD8",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "QMYMP",
+                      "name": "Mouse tab selected check",
+                      "width": 16,
+                      "height": 16,
+                      "library": "Material Symbols Rounded",
+                      "icon": "check",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "x5xJPB",
+                      "name": "Mouse tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "mouse",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "text",
+                      "id": "NAJA2",
+                      "name": "Mouse tab label",
+                      "fill": "#1F1F28",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Mouse"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "l0sJw",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "t92Xs",
+                  "name": "Mouse header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "JF5IA",
+                      "name": "Icon tile",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#1A1B25",
+                      "cornerRadius": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "GmnTW",
+                          "name": "Icon",
+                          "width": 32,
+                          "height": 32,
+                          "library": "Material Symbols Rounded",
+                          "icon": "mouse",
+                          "fill": "#C0A36E"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bYY11",
+                      "name": "Mouse identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "E5PugK",
+                          "name": "Device name",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "content": "G-Wolves Fenrir Pro"
+                        },
+                        {
+                          "type": "text",
+                          "id": "GkLmv",
+                          "name": "Status line",
+                          "fill": "#C0A36E",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "Mouse asleep — move it to wake"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hvnQg",
+                      "name": "refresh action",
+                      "width": 32,
+                      "height": 32,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "qdRl2",
+                          "name": "refresh icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "Material Symbols Rounded",
+                          "icon": "refresh",
+                          "fill": "#727169"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nTMoo",
+                  "name": "Asleep hint card",
+                  "width": "fill_container",
+                  "fill": "#223249",
+                  "cornerRadius": 5,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "K9wRdM",
+                      "name": "Asleep title",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Mouse asleep — move it to wake"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fX8Mk",
+                      "name": "Asleep instruction",
+                      "fill": "#727169",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "400",
+                      "content": "Move the mouse to wake it, then press Refresh."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "lkpUS",
+          "x": 0,
+          "y": 800,
+          "name": "Caption — Mouse — Ready (expanded controls)",
+          "fill": "#9A9AA5",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "content": "Mouse — Ready (expanded controls)"
+        },
+        {
+          "type": "frame",
+          "id": "kUrle",
+          "x": 0,
+          "y": 838,
+          "name": "Mouse — Ready (expanded controls)",
+          "width": 440,
+          "stroke": "#2B2B39",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "#16161D",
+          "cornerRadius": 12,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "bYR5u",
+              "name": "Device tabs",
+              "width": "fill_container",
+              "height": 56,
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oFdQk",
+                  "name": "Headset tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#4A4D70",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ITzvn",
+                      "name": "Headset tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "headset_mic",
+                      "fill": "#DCD7BA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "G1UvLK",
+                      "name": "Headset tab label",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Headset"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XpQbq",
+                  "name": "Mouse tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#7E9CD8",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Mcyfq",
+                      "name": "Mouse tab selected check",
+                      "width": 16,
+                      "height": 16,
+                      "library": "Material Symbols Rounded",
+                      "icon": "check",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "AqgZJ",
+                      "name": "Mouse tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "mouse",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "text",
+                      "id": "wb4a5",
+                      "name": "Mouse tab label",
+                      "fill": "#1F1F28",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Mouse"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Zknc9",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "m5mEAx",
+                  "name": "Mouse header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "B87cA",
+                      "name": "Icon tile",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#1A1B25",
+                      "cornerRadius": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "KfCFx",
+                          "name": "Icon",
+                          "width": 32,
+                          "height": 32,
+                          "library": "Material Symbols Rounded",
+                          "icon": "mouse",
+                          "fill": "#7E9CD8"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xGXPp",
+                      "name": "Mouse identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "d62YM",
+                          "name": "Device name",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 16,
+                          "fontWeight": "700",
+                          "content": "G-Wolves Fenrir Pro"
+                        },
+                        {
+                          "type": "text",
+                          "id": "sXfZj",
+                          "name": "Status line",
+                          "fill": "#7E9CD8",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "2.4 GHz receiver · 95%"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HPbhx",
+                          "name": "Detail line",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "400",
+                          "content": "800 DPI · 1000 Hz · Mouse v5.11 · Receiver 5.02"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hy8lh",
+                      "name": "refresh action",
+                      "width": 32,
+                      "height": 32,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "P86WAy",
+                          "name": "refresh icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "Material Symbols Rounded",
+                          "icon": "refresh",
+                          "fill": "#727169"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MoNxE",
+                  "name": "Mouse controls card",
+                  "width": "fill_container",
+                  "fill": "#223249",
+                  "cornerRadius": 5,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "bFngy",
+                      "name": "DPI header",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kTW5k",
+                          "name": "DPI label",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "500",
+                          "content": "DPI"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wbeNl",
+                          "name": "DPI spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "UuUL3",
+                          "name": "DPI value",
+                          "fill": "#727169",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "800 DPI"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FhSsB",
+                      "name": "DPI slider",
+                      "width": 384,
+                      "height": 48,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "r7FMZx",
+                          "x": 0,
+                          "y": 16,
+                          "name": "DPI slider active track",
+                          "width": 4.981999999999999,
+                          "height": 16,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 3
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "mje7q",
+                          "x": 20.982,
+                          "y": 16,
+                          "name": "DPI slider inactive track",
+                          "width": 363.01800000000003,
+                          "height": 16,
+                          "fill": "#4A4D70",
+                          "cornerRadius": 3
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "j0oew",
+                          "x": 10.982,
+                          "y": 2,
+                          "name": "DPI slider handle",
+                          "width": 4,
+                          "height": 44,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f6b8b",
+                      "name": "Polling rate row",
+                      "width": "fill_container",
+                      "height": 40,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "e9mCX",
+                          "name": "Polling rate label",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "Polling rate"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rZAOX",
+                          "name": "Polling rate spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CyuTW",
+                          "name": "Polling rate dropdown",
+                          "width": 168,
+                          "height": 40,
+                          "stroke": "#49454F",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "#223249",
+                          "cornerRadius": 2,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "w9kIL",
+                              "x": 16,
+                              "y": 10,
+                              "name": "Polling rate dropdown value",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "1000 Hz"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "G3gudX",
+                              "x": 136,
+                              "y": 8,
+                              "name": "Polling rate dropdown arrow",
+                              "width": 24,
+                              "height": 24,
+                              "library": "Material Symbols Rounded",
+                              "icon": "arrow_drop_down",
+                              "fill": "#727169"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V8Xtc",
+                      "name": "Lift-off distance row",
+                      "width": "fill_container",
+                      "height": 40,
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c5kTZ",
+                          "name": "Lift-off distance label",
+                          "fill": "#DCD7BA",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "400",
+                          "content": "Lift-off distance"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m5LbYY",
+                          "name": "Lift-off distance spacer",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sgpjP",
+                          "name": "Lift-off distance dropdown",
+                          "width": 168,
+                          "height": 40,
+                          "stroke": "#49454F",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "#223249",
+                          "cornerRadius": 2,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "brIXD",
+                              "x": 16,
+                              "y": 10,
+                              "name": "Lift-off distance dropdown value",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "400",
+                              "content": "Low"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "W5dgOf",
+                              "x": 136,
+                              "y": 8,
+                              "name": "Lift-off distance dropdown arrow",
+                              "width": 24,
+                              "height": 24,
+                              "library": "Material Symbols Rounded",
+                              "icon": "arrow_drop_down",
+                              "fill": "#727169"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XxCVf",
+                      "name": "Tuning section",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "xkc8R",
+                          "name": "Tuning header",
+                          "width": "fill_container",
+                          "height": 56,
+                          "fill": "#16161D",
+                          "cornerRadius": [
+                            6,
+                            6,
+                            2,
+                            2
+                          ],
+                          "gap": 12,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "OB9Ds",
+                              "name": "Tuning title",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "Tuning"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MSTTc",
+                              "name": "Tuning spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "path",
+                              "id": "qM41P",
+                              "name": "Tuning chevron",
+                              "width": 24,
+                              "height": 24,
+                              "stroke": "#727169",
+                              "strokeWidth": 2,
+                              "strokeLinecap": "round",
+                              "strokeLinejoin": "round",
+                              "fill": "#00000000",
+                              "geometry": "M6 15l6-6 6 6",
+                              "viewBox": [
+                                0,
+                                0,
+                                24,
+                                24
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "t7kt3K",
+                          "name": "Tuning content",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "iNNID",
+                              "name": "Motion sync toggle row",
+                              "width": "fill_container",
+                              "height": 63,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "gJcu6",
+                                  "name": "Motion sync text",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "UeETU",
+                                      "name": "Motion sync label",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "500",
+                                      "content": "Motion sync"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "gIl6p",
+                                      "name": "Motion sync description",
+                                      "fill": "#727169",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "content": "Synchronize sensor reads with USB polls"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "I7Ez2m",
+                                  "name": "Motion sync switch",
+                                  "width": 52,
+                                  "height": 32,
+                                  "fill": "#7E9CD8",
+                                  "cornerRadius": 8,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Xxt6u",
+                                      "x": 24,
+                                      "y": 4,
+                                      "name": "Motion sync thumb",
+                                      "width": 24,
+                                      "height": 24,
+                                      "fill": "#1F1F28",
+                                      "cornerRadius": 6,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "ghxbK",
+                                          "name": "Motion sync check",
+                                          "width": 12,
+                                          "height": 12,
+                                          "library": "Material Symbols Rounded",
+                                          "icon": "check",
+                                          "fill": "#3A3A44"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "asbS5",
+                              "name": "Angle snapping toggle row",
+                              "width": "fill_container",
+                              "height": 43,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "CIw68",
+                                  "name": "Angle snapping text",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Ro4D3",
+                                      "name": "Angle snapping label",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "500",
+                                      "content": "Angle snapping"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "I3Wk1x",
+                                  "name": "Angle snapping switch",
+                                  "width": 52,
+                                  "height": 32,
+                                  "fill": "#54546D",
+                                  "cornerRadius": 8,
+                                  "layout": "none"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ClQWO",
+                              "name": "Ripple control toggle row",
+                              "width": "fill_container",
+                              "height": 43,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "hMpHb",
+                                  "name": "Ripple control text",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "vjzFh",
+                                      "name": "Ripple control label",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "500",
+                                      "content": "Ripple control"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "FxLmH",
+                                  "name": "Ripple control switch",
+                                  "width": 52,
+                                  "height": 32,
+                                  "fill": "#54546D",
+                                  "cornerRadius": 8,
+                                  "layout": "none"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZujNG",
+                              "name": "Performance mode toggle row",
+                              "width": "fill_container",
+                              "height": 43,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "I1sxH0",
+                                  "name": "Performance mode text",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "f8M0oq",
+                                      "name": "Performance mode label",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "500",
+                                      "content": "Performance mode"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "i17qSm",
+                                  "name": "Performance mode switch",
+                                  "width": 52,
+                                  "height": 32,
+                                  "fill": "#54546D",
+                                  "cornerRadius": 8,
+                                  "layout": "none"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Y9hxt",
+                              "name": "Debounce block",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "l8Tbhq",
+                                  "name": "Debounce header",
+                                  "width": "fill_container",
+                                  "gap": 12,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "cM6Qh",
+                                      "name": "Debounce label",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "Debounce"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "CUfGS",
+                                      "name": "Debounce spacer",
+                                      "width": "fill_container",
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "k43CDb",
+                                      "name": "Debounce value",
+                                      "fill": "#727169",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "8 ms"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "FUNcL",
+                                  "name": "Debounce slider",
+                                  "width": 352,
+                                  "height": 48,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "id": "eOdCh",
+                                      "x": 0,
+                                      "y": 16,
+                                      "name": "Debounce slider active track",
+                                      "width": 86.8,
+                                      "height": 16,
+                                      "fill": "#7E9CD8",
+                                      "cornerRadius": 3
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "IH71U",
+                                      "x": 102.8,
+                                      "y": 16,
+                                      "name": "Debounce slider inactive track",
+                                      "width": 249.2,
+                                      "height": 16,
+                                      "fill": "#4A4D70",
+                                      "cornerRadius": 3
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "WA4QX",
+                                      "x": 92.8,
+                                      "y": 2,
+                                      "name": "Debounce slider handle",
+                                      "width": 4,
+                                      "height": 44,
+                                      "fill": "#7E9CD8",
+                                      "cornerRadius": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lwGvf",
+                              "name": "Sleep timeout row",
+                              "width": "fill_container",
+                              "height": 40,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Rxbk7",
+                                  "name": "Sleep timeout label",
+                                  "fill": "#DCD7BA",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "400",
+                                  "content": "Sleep timeout"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "evktH",
+                                  "name": "Sleep timeout spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ZCMlF",
+                                  "name": "Sleep timeout dropdown",
+                                  "width": 168,
+                                  "height": 40,
+                                  "stroke": "#49454F",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "fill": "#223249",
+                                  "cornerRadius": 2,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "f6Kkcn",
+                                      "x": 16,
+                                      "y": 10,
+                                      "name": "Sleep timeout dropdown value",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "60 s"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "Vz6H1",
+                                      "x": 136,
+                                      "y": 8,
+                                      "name": "Sleep timeout dropdown arrow",
+                                      "width": 24,
+                                      "height": 24,
+                                      "library": "Material Symbols Rounded",
+                                      "icon": "arrow_drop_down",
+                                      "fill": "#727169"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j2rrC",
+                      "name": "Button mapping section",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Hi06U",
+                          "name": "Button mapping header",
+                          "width": "fill_container",
+                          "height": 56,
+                          "fill": "#16161D",
+                          "cornerRadius": [
+                            6,
+                            6,
+                            2,
+                            2
+                          ],
+                          "gap": 12,
+                          "padding": [
+                            0,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "r0MZ3",
+                              "name": "Button mapping title",
+                              "fill": "#DCD7BA",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "Button mapping"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "tBCIR",
+                              "name": "Button mapping spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "type": "path",
+                              "id": "vcOjK",
+                              "name": "Button mapping chevron",
+                              "width": 24,
+                              "height": 24,
+                              "stroke": "#727169",
+                              "strokeWidth": 2,
+                              "strokeLinecap": "round",
+                              "strokeLinejoin": "round",
+                              "fill": "#00000000",
+                              "geometry": "M6 15l6-6 6 6",
+                              "viewBox": [
+                                0,
+                                0,
+                                24,
+                                24
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hfTqO",
+                          "name": "Button mapping content",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "p1MgW",
+                              "name": "Left row",
+                              "width": "fill_container",
+                              "height": 40,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cNoZV",
+                                  "name": "Left label",
+                                  "fill": "#DCD7BA",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "400",
+                                  "content": "Left"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "CxfWU",
+                                  "name": "Left spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "O4PvD",
+                                  "name": "Left dropdown",
+                                  "width": 168,
+                                  "height": 40,
+                                  "stroke": "#49454F",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "fill": "#223249",
+                                  "cornerRadius": 2,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "xGJeN",
+                                      "x": 16,
+                                      "y": 10,
+                                      "name": "Left dropdown value",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "Left Click"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "hvb2x",
+                                      "x": 136,
+                                      "y": 8,
+                                      "name": "Left dropdown arrow",
+                                      "width": 24,
+                                      "height": 24,
+                                      "library": "Material Symbols Rounded",
+                                      "icon": "arrow_drop_down",
+                                      "fill": "#727169"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "NnJE9",
+                              "name": "Right row",
+                              "width": "fill_container",
+                              "height": 40,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "i0lld",
+                                  "name": "Right label",
+                                  "fill": "#DCD7BA",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "400",
+                                  "content": "Right"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ZeaHH",
+                                  "name": "Right spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "QvVD4",
+                                  "name": "Right dropdown",
+                                  "width": 168,
+                                  "height": 40,
+                                  "stroke": "#49454F",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "fill": "#223249",
+                                  "cornerRadius": 2,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "BhoQu",
+                                      "x": 16,
+                                      "y": 10,
+                                      "name": "Right dropdown value",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "Right Click"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "kizgb",
+                                      "x": 136,
+                                      "y": 8,
+                                      "name": "Right dropdown arrow",
+                                      "width": 24,
+                                      "height": 24,
+                                      "library": "Material Symbols Rounded",
+                                      "icon": "arrow_drop_down",
+                                      "fill": "#727169"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "UCgEo",
+                              "name": "Middle row",
+                              "width": "fill_container",
+                              "height": 40,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "a1INx",
+                                  "name": "Middle label",
+                                  "fill": "#DCD7BA",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "400",
+                                  "content": "Middle"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "UBbY6",
+                                  "name": "Middle spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "wgUF0",
+                                  "name": "Middle dropdown",
+                                  "width": 168,
+                                  "height": 40,
+                                  "stroke": "#49454F",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "fill": "#223249",
+                                  "cornerRadius": 2,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "I9Bdi",
+                                      "x": 16,
+                                      "y": 10,
+                                      "name": "Middle dropdown value",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "Middle Click"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "I6VbU8",
+                                      "x": 136,
+                                      "y": 8,
+                                      "name": "Middle dropdown arrow",
+                                      "width": 24,
+                                      "height": 24,
+                                      "library": "Material Symbols Rounded",
+                                      "icon": "arrow_drop_down",
+                                      "fill": "#727169"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "r5On0",
+                              "name": "Back row",
+                              "width": "fill_container",
+                              "height": 40,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "VLmqS",
+                                  "name": "Back label",
+                                  "fill": "#DCD7BA",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "400",
+                                  "content": "Back"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "TH9wD",
+                                  "name": "Back spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "PFhBI",
+                                  "name": "Back dropdown",
+                                  "width": 168,
+                                  "height": 40,
+                                  "stroke": "#49454F",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "fill": "#223249",
+                                  "cornerRadius": 2,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "CCGwO",
+                                      "x": 16,
+                                      "y": 10,
+                                      "name": "Back dropdown value",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "Backward"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "xRRT3",
+                                      "x": 136,
+                                      "y": 8,
+                                      "name": "Back dropdown arrow",
+                                      "width": 24,
+                                      "height": 24,
+                                      "library": "Material Symbols Rounded",
+                                      "icon": "arrow_drop_down",
+                                      "fill": "#727169"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dQG0B",
+                              "name": "Forward row",
+                              "width": "fill_container",
+                              "height": 40,
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "lTr9T",
+                                  "name": "Forward label",
+                                  "fill": "#DCD7BA",
+                                  "fontFamily": "IBM Plex Sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "400",
+                                  "content": "Forward"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "T5iTcF",
+                                  "name": "Forward spacer",
+                                  "width": "fill_container",
+                                  "height": 1
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "i8sNDc",
+                                  "name": "Forward dropdown",
+                                  "width": 168,
+                                  "height": 40,
+                                  "stroke": "#49454F",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "fill": "#223249",
+                                  "cornerRadius": 2,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "JnmPz",
+                                      "x": 16,
+                                      "y": 10,
+                                      "name": "Forward dropdown value",
+                                      "fill": "#DCD7BA",
+                                      "fontFamily": "IBM Plex Sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "400",
+                                      "content": "Forward"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "y8spV",
+                                      "x": 136,
+                                      "y": 8,
+                                      "name": "Forward dropdown arrow",
+                                      "width": 24,
+                                      "height": 24,
+                                      "library": "Material Symbols Rounded",
+                                      "icon": "arrow_drop_down",
+                                      "fill": "#727169"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "c0Cr5C",
+          "x": 500,
+          "y": 800,
+          "name": "Caption — Headset — About",
+          "fill": "#9A9AA5",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "content": "Headset — About"
+        },
+        {
+          "type": "frame",
+          "id": "e6Yv6V",
+          "x": 500,
+          "y": 838,
+          "name": "Headset — About",
+          "width": 440,
+          "stroke": "#2B2B39",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "#16161D",
+          "cornerRadius": 12,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "gNsXR",
+              "name": "Device tabs",
+              "width": "fill_container",
+              "height": 56,
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TVUfh",
+                  "name": "Headset tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#7E9CD8",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Gb8dS",
+                      "name": "Headset tab selected check",
+                      "width": 16,
+                      "height": 16,
+                      "library": "Material Symbols Rounded",
+                      "icon": "check",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "afT9a",
+                      "name": "Headset tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "headset_mic",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "text",
+                      "id": "aOP49",
+                      "name": "Headset tab label",
+                      "fill": "#1F1F28",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Headset"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cA26H",
+                  "name": "Mouse tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#4A4D70",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "j0kjqE",
+                      "name": "Mouse tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "mouse",
+                      "fill": "#DCD7BA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "YtUNI",
+                      "name": "Mouse tab label",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Mouse"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dsuZH",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "x3cIoH",
+                  "name": "About card",
+                  "width": "fill_container",
+                  "fill": "#223249",
+                  "cornerRadius": 5,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KrfE5",
+                      "name": "About title",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "content": "About XM Headset"
+                    },
+                    {
+                      "type": "text",
+                      "id": "QzJj9",
+                      "name": "Device details",
+                      "fill": "#727169",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "400",
+                      "lineHeight": 1.2,
+                      "content": "WH-1000XM4\nMusic · A2DP · no XM microphone\nA2DP · LDAC · 80%"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MSmjJ",
+                      "name": "A2DP explanation",
+                      "width": "fill_container",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "400",
+                      "content": "One Bluetooth Classic connection cannot provide simultaneous high-quality A2DP game audio and HFP microphone audio. Music disables the XM microphone; Call enables it with lower-quality playback.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vr2hM",
+                      "name": "Shortcuts",
+                      "fill": "#727169",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "400",
+                      "content": "C  Call\nM  Music\nT  Test microphone\nD  Connect / disconnect\nR  Reconnect\nF  Fix for meeting\nEsc  Close / cancel"
+                    },
+                    {
+                      "type": "text",
+                      "id": "M9qaNh",
+                      "name": "Attribution",
+                      "width": "fill_container",
+                      "fill": "#727169",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "400",
+                      "content": "Native DMS/Quickshell port of Manoj Goswami's MIT-licensed XM widget. The xm backend performs all PipeWire and BlueZ operations.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "J5gwqY",
+                      "name": "About buttons",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fOUmc",
+                          "name": "Back button",
+                          "width": 184,
+                          "height": 40,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 8,
+                          "gap": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ZihJS",
+                              "name": "Back button label",
+                              "fill": "#1F1F28",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "Back"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OwRWX",
+                          "name": "GitHub button",
+                          "width": 184,
+                          "height": 40,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 8,
+                          "gap": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "WgIGH",
+                              "name": "GitHub button icon",
+                              "width": 20,
+                              "height": 20,
+                              "library": "Material Symbols Rounded",
+                              "icon": "open_in_new",
+                              "fill": "#1F1F28"
+                            },
+                            {
+                              "type": "text",
+                              "id": "J8d4NZ",
+                              "name": "GitHub button label",
+                              "fill": "#1F1F28",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "GitHub"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "x6M4MC",
+          "x": 1000,
+          "y": 800,
+          "name": "Caption — Headset — Restore defaults confirmation",
+          "fill": "#9A9AA5",
+          "fontFamily": "IBM Plex Sans",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "content": "Headset — Restore defaults confirmation"
+        },
+        {
+          "type": "frame",
+          "id": "LpyPM",
+          "x": 1000,
+          "y": 838,
+          "name": "Headset — Restore defaults confirmation",
+          "width": 440,
+          "stroke": "#2B2B39",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "#16161D",
+          "cornerRadius": 12,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "L71iRT",
+              "name": "Device tabs",
+              "width": "fill_container",
+              "height": 56,
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "e4mck",
+                  "name": "Headset tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#7E9CD8",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "O6VYwV",
+                      "name": "Headset tab selected check",
+                      "width": 16,
+                      "height": 16,
+                      "library": "Material Symbols Rounded",
+                      "icon": "check",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "L4dAVi",
+                      "name": "Headset tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "headset_mic",
+                      "fill": "#1F1F28"
+                    },
+                    {
+                      "type": "text",
+                      "id": "OfyDG",
+                      "name": "Headset tab label",
+                      "fill": "#1F1F28",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Headset"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qz6qS",
+                  "name": "Mouse tab",
+                  "width": 203,
+                  "height": 56,
+                  "fill": "#4A4D70",
+                  "cornerRadius": 11,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "oBOdH",
+                      "name": "Mouse tab icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "Material Symbols Rounded",
+                      "icon": "mouse",
+                      "fill": "#DCD7BA"
+                    },
+                    {
+                      "type": "text",
+                      "id": "b2TqV",
+                      "name": "Mouse tab label",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 14,
+                      "fontWeight": "500",
+                      "content": "Mouse"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Ur6VO",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H6T1aP",
+                  "name": "Restore defaults confirm card",
+                  "width": "fill_container",
+                  "stroke": "#C0A36E",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "fill": "#29261F",
+                  "cornerRadius": 5,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hBbWC",
+                      "name": "Confirm title",
+                      "fill": "#C0A36E",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "content": "Restore audio defaults?"
+                    },
+                    {
+                      "type": "text",
+                      "id": "NqVFx",
+                      "name": "Confirm body",
+                      "width": "fill_container",
+                      "fill": "#DCD7BA",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "400",
+                      "content": "This removes the xm WirePlumber drop-in and restarts WirePlumber, turning automatic A2DP/HFP switching back on. Declarative configuration may restore the drop-in on the next activation.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zQ5EI",
+                      "name": "Confirm buttons",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HMkAK",
+                          "name": "Cancel button",
+                          "width": 184,
+                          "height": 40,
+                          "fill": "#7E9CD8",
+                          "cornerRadius": 8,
+                          "gap": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Mnyjo",
+                              "name": "Cancel button label",
+                              "fill": "#1F1F28",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "Cancel"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "veMe8",
+                          "name": "Restore defaults button",
+                          "width": 184,
+                          "height": 40,
+                          "fill": "#C0A36E",
+                          "cornerRadius": 8,
+                          "gap": 8,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tPBhb",
+                              "name": "Restore defaults button label",
+                              "fill": "#1F1F28",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 14,
+                              "fontWeight": "500",
+                              "content": "Restore defaults"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "26ce68e5-5af2-4a46-b188-bf565f1499ff"
+}
